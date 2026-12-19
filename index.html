@@ -457,6 +457,42 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   .modal-body{padding:16px 16px 20px}
   .modal-nav{width:40px;height:40px}
 }
+
+/* ---------- 효과음 토글 ---------- */
+.sound-toggle{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:44px;height:44px;padding:0;border-radius:2px;cursor:pointer;
+  background:transparent;border:1px solid rgba(214,179,106,.45);color:var(--gold);
+  transition:border-color .25s, color .25s, background .25s, transform .25s;
+  -webkit-tap-highlight-color:transparent;
+}
+.sound-toggle:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(214,179,106,.08)}
+.sound-toggle:active{transform:scale(.96)}
+.sound-toggle svg{width:18px;height:18px;display:block}
+.sound-toggle .st-off{display:none}
+.sound-toggle.is-off{color:var(--muted);border-color:var(--hair);background:rgba(255,255,255,.02)}
+.sound-toggle.is-off:hover{color:var(--ivory);border-color:rgba(214,179,106,.45)}
+.sound-toggle.is-off .st-on{display:none}
+.sound-toggle.is-off .st-off{display:block}
+
+/* ---------- 클릭 플래시: 샴페인 골드 빛줄기 + 미세 리플 (0.25~0.35초) ---------- */
+.click-fx{position:fixed;z-index:9990;overflow:hidden;pointer-events:none;border-radius:2px}
+.click-fx i{position:absolute;display:block;pointer-events:none}
+.click-fx .cf-glow{inset:0;
+  background:radial-gradient(circle at var(--fx, 50%) var(--fy, 50%), rgba(255,248,226,.72) 0%, rgba(235,211,153,.42) 26%, rgba(214,179,106,.12) 54%, rgba(214,179,106,0) 78%);
+  opacity:0;animation:clickGlow .32s ease-out forwards}
+.click-fx .cf-sheen{top:-30%;bottom:-30%;left:0;width:38%;
+  background:linear-gradient(100deg, rgba(255,249,232,0) 0%, rgba(235,211,153,.42) 38%, rgba(255,250,236,.92) 50%, rgba(235,211,153,.42) 62%, rgba(255,249,232,0) 100%);
+  transform:translateX(-190%) skewX(-20deg);animation:clickSheen .32s cubic-bezier(.22,.61,.36,1) forwards}
+.click-fx .cf-ripple{left:var(--fx, 50%);top:var(--fy, 50%);width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  border:1.5px solid rgba(244,230,190,.92);box-shadow:0 0 12px rgba(235,211,153,.55);
+  transform:scale(.2);opacity:0;animation:clickRipple .34s cubic-bezier(.22,.61,.36,1) forwards}
+@keyframes clickSheen{0%{transform:translateX(-190%) skewX(-20deg)}100%{transform:translateX(430%) skewX(-20deg)}}
+@keyframes clickGlow{0%{opacity:0}22%{opacity:1}100%{opacity:0}}
+@keyframes clickRipple{0%{transform:scale(.2);opacity:0}18%{opacity:.95}100%{transform:scale(var(--fx-scale, 5));opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  .click-fx{display:none !important}
+}
 </style>
 </head>
 <body>
@@ -485,6 +521,10 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       </a>
     </nav>
     <div class="nav-actions">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="효과음 켜짐 — 효과음 끄기" title="효과음 켜기/끄기">
+        <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4z"/><path d="M15.4 9.1a4.1 4.1 0 0 1 0 5.8"/><path d="M18 6.6a7.4 7.4 0 0 1 0 10.8"/></svg>
+        <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4z"/><path d="m15.8 9.4 5 5.2M20.8 9.4l-5 5.2"/></svg>
+      </button>
       <a class="btn btn-line btn-tel" href="tel:010-9887-0397" aria-label="전화 상담 010-9887-0397">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span class="tel-label">010-9887-0397</span>
@@ -1628,6 +1668,116 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (mq.addEventListener) mq.addEventListener("change", onMotionPref);
     else if (mq.addListener) mq.addListener(onMotionPref);
   }
+})();
+</script>
+<script>
+/* ============================================================
+   클릭 효과음(audio/click.mp3) + 샴페인 골드 플래시
+   · 아이폰에는 AudioContext가 없으므로 <audio> 요소로 mp3를 재생한다.
+   · 음향 설정은 localStorage 'adway.setting.sound' ("on" | "off", 기본 on).
+   · 플래시: 눌린 요소의 사각형 안에서만 빛줄기·광채·리플이 0.25~0.35초 지나간다.
+   ============================================================ */
+(function(){
+  "use strict";
+  var SOUND_KEY = "adway.setting.sound";
+  var toggleBtn = document.getElementById("soundToggle");
+
+  function soundPref(){
+    try { return localStorage.getItem(SOUND_KEY) === "off" ? "off" : "on"; } catch (e) { return "on"; }
+  }
+  function saveSoundPref(v){ try { localStorage.setItem(SOUND_KEY, v); } catch (e) {} }
+
+  /* 빠르게 연달아 눌러도 겹쳐 울리도록 작은 풀을 돌려 쓴다 */
+  var CLICK_VOL = 0.6;
+  var pool = [], idx = 0;
+  function playClick(){
+    if (soundPref() !== "on") return;
+    if (!pool.length){
+      for (var i = 0; i < 3; i++){
+        var a = new Audio("audio/click.mp3");
+        a.preload = "auto";
+        a.volume = CLICK_VOL;
+        a.setAttribute("playsinline", "");
+        pool.push(a);
+      }
+    }
+    var el = pool[idx % pool.length];
+    idx++;
+    try { el.currentTime = 0; } catch (e) {}
+    try {
+      var p = el.play();
+      if (p && typeof p.catch === "function") p.catch(function(){});
+    } catch (e) {}
+  }
+
+  function renderToggle(){
+    if (!toggleBtn) return;
+    var on = soundPref() === "on";
+    toggleBtn.classList.toggle("is-off", !on);
+    toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    toggleBtn.setAttribute("aria-label", on ? "효과음 켜짐 — 효과음 끄기" : "효과음 꺼짐 — 효과음 켜기");
+  }
+  if (toggleBtn){
+    toggleBtn.addEventListener("click", function(){
+      var next = soundPref() === "on" ? "off" : "on";
+      saveSoundPref(next);
+      renderToggle();
+      if (next === "on") playClick();
+    });
+  }
+  renderToggle();
+
+  /* ---------- 플래시 대상 ---------- */
+  var FX_SEL = ".btn, .nav-links a, .drawer-nav a, .g-card, .call-big, a.contact-row, .filter-btn, .brand, .footer-tel, .fi-link, .menu-btn, .to-top, .modal-nav, .modal-close, .sound-toggle";
+  var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+
+  function spawnFlash(el, x, y){
+    if (reduced) return;
+    var r = el.getBoundingClientRect();
+    if (r.width < 8 || r.height < 8) return;
+    var cs = window.getComputedStyle(el);
+    var layer = document.createElement("div");
+    layer.className = "click-fx";
+    layer.setAttribute("aria-hidden", "true");
+    layer.style.left = r.left + "px";
+    layer.style.top = r.top + "px";
+    layer.style.width = r.width + "px";
+    layer.style.height = r.height + "px";
+    if (cs.borderTopLeftRadius && cs.borderTopLeftRadius !== "0px") layer.style.borderRadius = cs.borderTopLeftRadius;
+    var px = (x == null) ? 50 : Math.max(0, Math.min(100, (x - r.left) / r.width * 100));
+    var py = (y == null) ? 50 : Math.max(0, Math.min(100, (y - r.top) / r.height * 100));
+    layer.style.setProperty("--fx", px.toFixed(1) + "%");
+    layer.style.setProperty("--fy", py.toFixed(1) + "%");
+    layer.style.setProperty("--fx-scale", (Math.max(r.width, r.height) / 14).toFixed(2));
+    layer.innerHTML = '<i class="cf-glow"></i><i class="cf-sheen"></i><i class="cf-ripple"></i>';
+    document.body.appendChild(layer);
+    setTimeout(function(){ if (layer.parentNode) layer.parentNode.removeChild(layer); }, 420);
+  }
+
+  /* 터치·마우스: 누르는 순간 바로 플래시 */
+  function onDown(target, x, y){
+    if (!target || !target.closest) return;
+    var el = target.closest(FX_SEL);
+    if (!el) return;
+    spawnFlash(el, x, y);
+  }
+  if (window.PointerEvent){
+    document.addEventListener("pointerdown", function(e){ onDown(e.target, e.clientX, e.clientY); }, { capture:true, passive:true });
+  } else {
+    document.addEventListener("touchstart", function(e){ var t = e.touches && e.touches[0]; if (t) onDown(e.target, t.clientX, t.clientY); }, { capture:true, passive:true });
+    document.addEventListener("mousedown", function(e){ onDown(e.target, e.clientX, e.clientY); }, { capture:true, passive:true });
+  }
+
+  /* 클릭(키보드 포함): 효과음 재생, 키보드 조작이면 가운데에 플래시 */
+  document.addEventListener("click", function(e){
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var el = t.closest(FX_SEL);
+    if (!el) return;
+    if (e.detail === 0) spawnFlash(el, null, null);
+    if (t.closest("#soundToggle")) return;
+    playClick();
+  }, true);
 })();
 </script>
 </body>
