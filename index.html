@@ -1732,13 +1732,13 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     fadeTimer = setTimeout(function(){ outgoing.classList.remove("is-playing"); }, FADE + 120);
     cur = 1 - cur;
     idx = next;
-    schedule(HOLD - FADE);                    /* 전환 완료 기준 약 4초 간격 */
+    schedule(HOLD);                          /* 전환 시작 기준 약 4초 간격 */
   }
 
   /* --- 탭이 안 보이거나 히어로가 화면 밖이면 멈춤 --- */
   document.addEventListener("visibilitychange", function(){
     if (document.hidden) clearTimeout(timer);
-    else schedule(HOLD - FADE);
+    else schedule(HOLD);
   });
   if ("IntersectionObserver" in window) {
     var hero = media.parentNode || media;
@@ -1746,7 +1746,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       var e = entries[0];
       var was = inView;
       inView = !!(e && e.isIntersecting);
-      if (inView && !was) schedule(HOLD - FADE);
+      if (inView && !was) schedule(HOLD);
     }, { threshold: 0.02 }).observe(hero);
   }
   if (mq && mq.addEventListener) {
