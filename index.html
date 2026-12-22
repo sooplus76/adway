@@ -7,6 +7,20 @@
 <meta name="description" content="경기도 남양주 기반, 전국 시공. 자체 스카이차로 직접 시공하는 애드웨이 — 간판 제작·시공, 철거·보수, LED 전광판, 304 HL 스텐 LED 강연대. 상담 010-9887-0397">
 <meta name="theme-color" content="#0E1014">
 <meta name="color-scheme" content="dark">
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="애드웨이">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="애드웨이 | 간판·전광판 제작·시공">
+<meta property="og:description" content="경기도 남양주 기반, 전국 시공. 자체 스카이차로 직접 시공하는 애드웨이 — 간판 제작·시공, 철거·보수, LED 전광판, 304 HL 스텐 LED 강연대.">
+<meta property="og:url" content="https://sooplus76.github.io/adway/">
+<meta property="og:image" content="https://sooplus76.github.io/adway/img/og-adway.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="애드웨이 Adway Sign Studio — 파랑·주황 리본 A 심볼 로고">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* ============================================================
    Look: 야간에 켜진 간판의 빛 — 건축·브랜딩 사이니지 스튜디오
@@ -94,7 +108,7 @@ section[id]{scroll-margin-top:calc(var(--nav-h) + 12px)}
   .reveal,.hero-anim{opacity:1;transform:none}
   .hl-line > span{transform:none}
   .ticker-track{animation:none !important}
-  .hero-img{animation:none !important;transform:none !important}
+  .hero-img{animation:none !important;transform:none !important;transition:none !important}
   .scroll-line::after{animation:none !important}
   .btn-gold::after{display:none !important}
   .sec-rule{transform:scaleX(1)}
@@ -115,7 +129,7 @@ header.site.scrolled{
 .menu-open header.site{background:#0B0D11;border-bottom-color:var(--hair)}
 .nav{height:var(--nav-h);display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:none;color:var(--ivory)}
-.brand-mark{width:38px;height:38px;color:var(--gold);flex:none}
+.brand-mark{width:40px;height:40px;flex:none;object-fit:contain;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
 .brand-name{display:block;font-size:21px;font-weight:600;letter-spacing:.03em;line-height:1.1}
 .brand-sub{display:block;margin-top:4px;font-size:9.5px;font-weight:500;letter-spacing:.24em;color:var(--gold);line-height:1}
 .nav-links{display:flex;align-items:center;gap:2px;margin-left:auto}
@@ -145,7 +159,7 @@ header.site.scrolled{
   .btn-tel{padding:0 !important;width:44px;min-height:44px;justify-content:center}
   .btn-tel .tel-label{display:none}
   .brand-name{font-size:19px}
-  .brand-mark{width:34px;height:34px}
+  .brand-mark{width:36px;height:36px}
   .brand-sub{font-size:8.5px;letter-spacing:.2em}
 }
 
@@ -192,9 +206,12 @@ header.site.scrolled{
 .hero{position:relative;display:flex;flex-direction:column;overflow:hidden;
   min-height:620px;min-height:max(620px, min(100svh, 980px));
   background:#0B0D11}
-.hero-media{position:absolute;inset:0;overflow:hidden}
-.hero-img{width:100%;height:100%;object-fit:cover;object-position:56% 32%;transform-origin:56% 34%;
-  animation:kenburns 26s cubic-bezier(.16,.4,.3,1) both}
+.hero-media{position:absolute;inset:0;overflow:hidden;background:#0B0D11}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;
+  transform-origin:center;opacity:0;transition:opacity 1.2s cubic-bezier(.4,0,.2,1);will-change:opacity,transform}
+.hero-img.is-active{opacity:1}
+.hero-img.is-playing{animation:heroKen 6.5s cubic-bezier(.22,.4,.3,1) both}
+@keyframes heroKen{from{transform:scale(1.035)}to{transform:scale(1.12)}}
 .hero-shade{position:absolute;inset:0;pointer-events:none;
   background:
     linear-gradient(180deg, rgba(14,16,20,.82) 0%, rgba(14,16,20,.42) 24%, rgba(14,16,20,.62) 42%, rgba(14,16,20,.9) 72%, #0E1014 100%),
@@ -392,6 +409,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 .footer-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-bottom:22px}
 .footer-brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:500;letter-spacing:.01em;color:var(--ivory)}
 .footer-brand svg{width:34px;height:34px;color:var(--gold);flex:none}
+.footer-brand img{width:34px;height:34px;flex:none;object-fit:contain}
 .footer-tel{font-family:"Bodoni Moda", "Pretendard", serif;font-size:22px;letter-spacing:.02em;color:var(--gold);text-decoration:none;white-space:nowrap}
 .footer-tel:hover{color:var(--gold-2)}
 .footer-line{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 28px;font-size:13px;color:var(--muted)}
@@ -502,10 +520,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 <header class="site" id="top">
   <div class="wrap nav">
     <a class="brand" href="#top" aria-label="애드웨이 홈으로">
-      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-        <rect x="1" y="1" width="38" height="38"/>
-        <path d="M11 29.5 20 10.5 29 29.5M14.6 22.6h10.8" stroke-width="1.5" stroke-linejoin="round"/>
-      </svg>
+      <img class="brand-mark" src="img/adway-logo-96.png" width="40" height="40" alt="" decoding="async">
       <span>
         <span class="brand-name">애드웨이</span>
         <span class="brand-sub">ADWAY SIGN STUDIO</span>
@@ -553,7 +568,8 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 <!-- ================= 히어로 ================= -->
 <section class="hero" aria-label="소개">
   <div class="hero-media" aria-hidden="true">
-    <img class="hero-img" src="img/deterrace-05-night-led.jpg" alt="" decoding="async" fetchpriority="high">
+    <img class="hero-img is-active is-playing" id="heroImgA" src="img/deterrace-05-night-led.jpg" alt="" decoding="async" fetchpriority="high">
+    <img class="hero-img" id="heroImgB" width="1600" height="1200" alt="" decoding="async">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <canvas class="hero-sky" id="heroSky" aria-hidden="true"></canvas>
@@ -1379,10 +1395,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   <div class="wrap">
     <div class="footer-top">
       <div class="footer-brand">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-          <rect x="1" y="1" width="38" height="38"/>
-          <path d="M11 29.5 20 10.5 29 29.5M14.6 22.6h10.8" stroke-width="1.5" stroke-linejoin="round"/>
-        </svg>
+        <img src="img/adway-logo-96.png" width="34" height="34" alt="" loading="lazy" decoding="async">
         애드웨이
       </div>
       <a class="footer-tel" href="tel:010-9887-0397">010-9887-0397</a>
@@ -1621,6 +1634,128 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (Math.abs(dx) > 48 && list.length > 1) step(dx < 0 ? 1 : -1);
     touchX = null;
   }, { passive:true });
+})();
+</script>
+<script>
+/* ============================================================
+   히어로 배경 슬라이드쇼 — 포트폴리오 시공사진 전체를 크로스페이드 + 켄 번스로 순환
+   · 사진 목록은 #gallery .g-card 의 data-img / data-title 에서 자동으로 읽는다
+   · 첫 장(디테라스 야간 점등)은 HTML에 즉시 로드되고, 나머지는 순서대로 한 장씩 미리 받는다
+   · 전환 간격 약 4초, 페이드 1.2초. prefers-reduced-motion: reduce에서는 첫 장만 정지 표시
+   ============================================================ */
+(function(){
+  "use strict";
+  var media = document.querySelector(".hero-media");
+  if (!media) return;
+  var layers = Array.prototype.slice.call(media.querySelectorAll(".hero-img"));
+  if (layers.length < 2) return;
+  var firstSrc = layers[0].getAttribute("src") || "";
+
+  var HOLD = 4000;            /* 머무름 4초 (전환 간격 약 4초) */
+  var FADE = 1200;            /* 크로스페이드 1.2초 (CSS transition과 동일) */
+
+  /* --- 포트폴리오 DOM에서 시공사진 전체 수집 --- */
+  var cards = Array.prototype.slice.call(document.querySelectorAll("#gallery .g-card[data-img]"));
+  var groups = [], groupMap = {};
+  cards.forEach(function(c){
+    var src = c.getAttribute("data-img");
+    if (!src || src === firstSrc) return;
+    var title = c.getAttribute("data-title") || "";
+    var site = title.split(" · ")[0] || src;
+    if (!groupMap[site]) { groupMap[site] = []; groups.push(groupMap[site]); }
+    groupMap[site].push(src);
+  });
+  /* 현장이 겹치지 않게 현장별로 고르게 번갈아 배열 */
+  groups.sort(function(a, b){ return b.length - a.length; });
+  var order = firstSrc ? [firstSrc] : [];
+  while (groups.some(function(g){ return g.length; })) {
+    for (var i = 0; i < groups.length; i++) if (groups[i].length) order.push(groups[i].shift());
+  }
+  if (order.length < 2) return;
+
+  var mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+  if (mq && mq.matches) return;               /* 모션 최소화: 회전하지 않고 첫 장 유지 */
+
+  var cur = 0, idx = 0, timer = 0, fadeTimer = 0, pumpStarted = false, inView = true;
+  var loadState = {}; loadState[firstSrc] = "ok";
+  var preNext = 1;
+
+  /* --- 순서대로 한 장씩 미리 받기 --- */
+  function loadOne(src, done){
+    if (loadState[src]) { if (done) done(loadState[src]); return; }
+    loadState[src] = "loading";
+    var im = new Image();
+    im.decoding = "async";
+    im.onload = function(){ loadState[src] = (im.naturalWidth > 0) ? "ok" : "error"; if (done) done(loadState[src]); };
+    im.onerror = function(){ loadState[src] = "error"; if (done) done("error"); };
+    im.src = src;
+  }
+  function pump(){
+    if (!pumpStarted) return;
+    while (preNext < order.length && loadState[order[preNext]]) preNext++;
+    if (preNext >= order.length) return;
+    var src = order[preNext];
+    loadOne(src, function(){ if (pumpStarted) pump(); });
+  }
+  function startPump(){
+    if (pumpStarted) return;
+    pumpStarted = true;
+    setTimeout(pump, 300);
+  }
+  if (document.readyState === "complete") startPump();
+  else window.addEventListener("load", startPump, { once: true });
+  setTimeout(startPump, 2500);                /* load가 늦어도 최대 2.5초 뒤 시작 */
+
+  function schedule(ms){ clearTimeout(timer); timer = setTimeout(advance, ms); }
+
+  function advance(){
+    if (document.hidden || !inView) { schedule(HOLD); return; }
+    var next = idx + 1;
+    if (next >= order.length) next = 0;
+    var src = order[next];
+    var state = loadState[src];
+    if (state !== "ok") {
+      /* 아직 받지 못한 사진이면 받아서 기다렸다가 전환 (깨진 사진은 건너뜀) */
+      if (!state) loadOne(src);
+      if (state === "error") { idx = next; schedule(300); }
+      else schedule(350);
+      return;
+    }
+    var incoming = layers[1 - cur], outgoing = layers[cur];
+    incoming.classList.remove("is-active", "is-playing");
+    incoming.src = src;
+    incoming.style.objectPosition = (next % 3 === 0) ? "center 34%" : (next % 3 === 1 ? "center 46%" : "center 56%");
+    void incoming.offsetWidth;               /* 켄 번스 애니메이션을 처음부터 다시 시작 */
+    incoming.classList.add("is-playing", "is-active");
+    outgoing.classList.remove("is-active");  /* is-playing은 남겨 페이드아웃 중 확대 배율을 유지 */
+    clearTimeout(fadeTimer);
+    fadeTimer = setTimeout(function(){ outgoing.classList.remove("is-playing"); }, FADE + 120);
+    cur = 1 - cur;
+    idx = next;
+    schedule(HOLD - FADE);                    /* 전환 완료 기준 약 4초 간격 */
+  }
+
+  /* --- 탭이 안 보이거나 히어로가 화면 밖이면 멈춤 --- */
+  document.addEventListener("visibilitychange", function(){
+    if (document.hidden) clearTimeout(timer);
+    else schedule(HOLD - FADE);
+  });
+  if ("IntersectionObserver" in window) {
+    var hero = media.parentNode || media;
+    new IntersectionObserver(function(entries){
+      var e = entries[0];
+      var was = inView;
+      inView = !!(e && e.isIntersecting);
+      if (inView && !was) schedule(HOLD - FADE);
+    }, { threshold: 0.02 }).observe(hero);
+  }
+  if (mq && mq.addEventListener) {
+    mq.addEventListener("change", function(ev){
+      if (ev.matches) { clearTimeout(timer); pumpStarted = false; }
+    });
+  }
+
+  schedule(HOLD);
 })();
 </script>
 <script>
