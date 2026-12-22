@@ -476,6 +476,14 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   transition:border-color .25s, color .25s}
 .modal-close:hover{border-color:var(--gold);color:var(--gold-2)}
 .modal-close svg{width:18px;height:18px}
+/* 모달 상단 '← 뒤로' 버튼 (뒤로 가기와 같은 동작) */
+.modal-back{position:absolute;top:12px;left:12px;z-index:4;height:44px;padding:0 14px 0 10px;border-radius:2px;
+  background:rgba(14,16,20,.74);border:1px solid rgba(214,179,106,.42);color:var(--ivory);
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer;font-family:inherit;font-size:13.5px;letter-spacing:.03em;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-tap-highlight-color:transparent;
+  transition:border-color .25s, color .25s}
+.modal-back:hover{border-color:var(--gold);color:var(--gold-2)}
+.modal-back svg{width:16px;height:16px}
 .modal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:2px;
   background:rgba(14,16,20,.74);border:1px solid rgba(214,179,106,.42);color:var(--ivory);
   display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
@@ -512,6 +520,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   transition:border-color .25s, color .25s}
 .tag-close:hover{border-color:var(--gold);color:var(--gold-2)}
 .tag-close svg{width:18px;height:18px}
+.tag-back{display:inline-flex;align-items:center;gap:5px;height:36px;margin:0 0 12px;padding:0 13px 0 8px;
+  background:rgba(214,179,106,.07);border:1px solid rgba(214,179,106,.4);border-radius:2px;color:var(--gold-2);
+  font-family:inherit;font-size:13px;letter-spacing:.04em;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .25s, color .25s, background .25s}
+.tag-back:hover{border-color:var(--gold);color:var(--ivory);background:rgba(214,179,106,.13)}
+.tag-back svg{width:16px;height:16px}
 .tag-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-right:52px}
 .tag-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(214,179,106,.38);padding:4px 10px;border-radius:1px}
 .tag-title{margin:0;font-size:clamp(22px,3.2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ivory);line-height:1.3}
@@ -1515,6 +1529,10 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   <div class="modal-card" id="mCard" tabindex="-1">
     <div class="modal-img-wrap">
       <img class="modal-img" id="mImg" src="" alt="">
+      <button class="modal-back" type="button" id="mBack" aria-label="뒤로 가기">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        <span>뒤로</span>
+      </button>
       <button class="modal-close" type="button" id="mClose" aria-label="닫기">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
       </button>
@@ -1548,6 +1566,10 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     <button class="tag-close" type="button" id="tmClose" aria-label="닫기">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
     </button>
+    <button class="tag-back" type="button" id="tmBack" aria-label="뒤로 가기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      <span>뒤로</span>
+    </button>
     <div class="tag-head">
       <span class="tag-badge" id="tmBadge">간판</span>
       <h3 class="tag-title" id="tmTitle"></h3>
@@ -1571,6 +1593,63 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 (function(){
   "use strict";
   var CAT_NAME = { sign:"간판", led:"전광판", stand:"스탠드" };
+
+  /* ---------- 오버레이 뒤로가기 (모바일 뒤로 가기로 닫기) ----------
+     오버레이(메뉴·사진 모달·태그 모달)를 열 때 히스토리에 항목을 하나 쌓고,
+     휴대폰 뒤로 가기(popstate)로는 사이트 밖으로 나가지 않고 열린 오버레이만 닫는다.
+     × 버튼·배경·Esc로 닫을 때는 쌓아 둔 항목을 history.back()으로 정리한다. */
+  var OVERLAY_KEY = "adwayOverlay";
+  var pushedOverlay = null;   /* 지금 히스토리에 쌓아 둔 오버레이 이름 ("menu" | "photo" | "tag") */
+  var skipPop = false;        /* 코드에서 history.back()을 부를 때 따라오는 popstate 무시 */
+  var afterPop = null;        /* history.back() 뒤에 실행할 작업 (스크롤 이동 등) */
+
+  function pushOverlay(name){
+    if (pushedOverlay === name) return;
+    pushedOverlay = name;
+    try {
+      var st = {}; st[OVERLAY_KEY] = name;
+      history.pushState(st, "", location.href);
+    } catch (e) { pushedOverlay = null; }
+  }
+  function releaseOverlay(name, after){
+    if (pushedOverlay !== name) { if (after) after(); return false; }
+    pushedOverlay = null;
+    var st = null;
+    try { st = history.state; } catch (e) {}
+    if (st && st[OVERLAY_KEY] === name) {
+      if (after) afterPop = after;
+      skipPop = true;
+      try { history.back(); return true; }
+      catch (e) { skipPop = false; afterPop = null; }
+    }
+    if (after) after();
+    return false;
+  }
+  function hideOverlayDom(name){
+    if (name === "menu") setMenuDom(false);
+    else if (name === "photo") hidePhotoDom();
+    else if (name === "tag") hideTagDom();
+  }
+  window.addEventListener("popstate", function(){
+    if (skipPop) {
+      skipPop = false;               /* 우리가 부른 history.back()에서 돌아온 것 */
+    } else if (pushedOverlay) {
+      var name = pushedOverlay;
+      pushedOverlay = null;
+      hideOverlayDom(name);          /* 뒤로 가기: 열린 오버레이만 닫고 페이지에 머무름 */
+    }
+    if (afterPop) {
+      var fn = afterPop;
+      afterPop = null;
+      /* 브라우저의 스크롤 복원이 끝난 뒤에 원하는 위치로 이동하도록 한 박자 늦게 실행 */
+      setTimeout(fn, 30);
+    }
+  });
+  function scrollToEl(el){
+    if (!el || !el.scrollIntoView) return;
+    var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  }
 
   /* ---------- 스크롤 등장 ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -1600,7 +1679,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   /* ---------- 모바일 메뉴 ---------- */
   var menuBtn = document.getElementById("menuBtn");
   var drawer = document.getElementById("drawer");
-  function setMenu(open){
+  function setMenuDom(open){
     if (!menuBtn || !drawer) return;
     drawer.hidden = !open;
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
@@ -1608,10 +1687,29 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     document.body.classList.toggle("menu-open", open);
     if (!modal || modal.hidden) document.body.style.overflow = open ? "hidden" : "";
   }
+  function setMenu(open){
+    if (!menuBtn || !drawer) return;
+    if (open === !drawer.hidden) return;
+    setMenuDom(open);
+    if (open) pushOverlay("menu");
+    else releaseOverlay("menu");
+  }
   if (menuBtn && drawer) {
     menuBtn.addEventListener("click", function(){ setMenu(drawer.hidden); });
     Array.prototype.forEach.call(drawer.querySelectorAll("a"), function(a){
-      a.addEventListener("click", function(){ setMenu(false); });
+      a.addEventListener("click", function(e){
+        var href = a.getAttribute("href") || "";
+        if (href.charAt(0) === "#" && href.length > 1) {
+          /* 같은 페이지 안 이동: 메뉴에 쌓은 히스토리 항목을 목적지 항목으로 바꿔 스택이 꼬이지 않게 한다 */
+          e.preventDefault();
+          if (!drawer.hidden) setMenuDom(false);
+          if (pushedOverlay === "menu") pushedOverlay = null;
+          try { history.replaceState(null, "", href); } catch (err) { location.hash = href; }
+          scrollToEl(document.getElementById(href.slice(1)));
+          return;
+        }
+        setMenu(false);
+      });
     });
     window.addEventListener("resize", function(){
       if (window.innerWidth > 920 && !drawer.hidden) setMenu(false);
@@ -1668,6 +1766,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   var list = [];
   var index = 0;
   var lastFocus = null;
+  var mBack = document.getElementById("mBack");
 
   function visibleCards(){
     return cards.filter(function(c){ return !c.hidden; });
@@ -1696,11 +1795,18 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     mCard.focus({ preventScroll:true });
+    pushOverlay("photo");
   }
-  function closeModal(){
+  function hidePhotoDom(){
+    if (modal.hidden) return;
     modal.hidden = true;
     if (!document.body.classList.contains("menu-open")) document.body.style.overflow = "";
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll:true });
+  }
+  function closeModal(){
+    if (modal.hidden) return;
+    hidePhotoDom();
+    releaseOverlay("photo");
   }
   function step(d){
     if (list.length < 2) return;
@@ -1711,10 +1817,20 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     c.addEventListener("click", function(){ openModal(c); });
   });
   mClose.addEventListener("click", closeModal);
+  if (mBack) mBack.addEventListener("click", closeModal);
   mBackdrop.addEventListener("click", closeModal);
   mPrev.addEventListener("click", function(e){ e.stopPropagation(); step(-1); });
   mNext.addEventListener("click", function(e){ e.stopPropagation(); step(1); });
-  mContact.addEventListener("click", function(){ closeModal(); });
+  mContact.addEventListener("click", function(e){
+    if (modal.hidden) return;
+    if (pushedOverlay !== "photo") { closeModal(); return; }
+    /* 모달에 쌓은 히스토리 항목을 #contact 항목으로 바꿔 뒤로 가기 스택이 꼬이지 않게 한다 */
+    e.preventDefault();
+    hidePhotoDom();
+    pushedOverlay = null;
+    try { history.replaceState(null, "", "#contact"); } catch (err) { location.hash = "#contact"; }
+    scrollToEl(document.getElementById("contact"));
+  });
   document.addEventListener("keydown", function(e){
     if (!modal.hidden) {
       if (e.key === "Escape") closeModal();
@@ -1894,6 +2010,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   var tmClose = document.getElementById("tmClose");
   var tmBackdrop = document.getElementById("tmBackdrop");
   var tmMore = document.getElementById("tmMore");
+  var tmBack = document.getElementById("tmBack");
   var tagLastFocus = null;
 
   function renderTag(info){
@@ -1933,28 +2050,35 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     document.body.style.overflow = "hidden";
     tmCard.scrollTop = 0;
     tmCard.focus({ preventScroll:true });
+    pushOverlay("tag");
   }
-  function closeTag(){
+  function hideTagDom(){
     if (!tagModal || tagModal.hidden) return;
     tagModal.hidden = true;
     if ((!modal || modal.hidden) && (!drawer || drawer.hidden)) document.body.style.overflow = "";
     if (tagLastFocus && tagLastFocus.focus) tagLastFocus.focus({ preventScroll:true });
+  }
+  function closeTag(){
+    if (!tagModal || tagModal.hidden) return;
+    hideTagDom();
+    releaseOverlay("tag");
   }
   if (tagModal){
     Array.prototype.forEach.call(document.querySelectorAll(".svc-tag"), function(b){
       b.addEventListener("click", function(){ openTag(b); });
     });
     tmClose.addEventListener("click", closeTag);
+    if (tmBack) tmBack.addEventListener("click", closeTag);
     tmBackdrop.addEventListener("click", closeTag);
     tmMore.addEventListener("click", function(){
       var cat = tmMore.dataset.cat || "all";
-      closeTag();
-      applyFilter(cat);
-      var row = document.querySelector(".filter-row");
-      if (row && row.scrollIntoView){
-        var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-        row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" });
+      function goCase(){
+        applyFilter(cat);
+        scrollToEl(document.querySelector(".filter-row"));
       }
+      if (tagModal.hidden) { goCase(); return; }
+      hideTagDom();
+      releaseOverlay("tag", goCase);
     });
     document.addEventListener("keydown", function(e){
       if (!tagModal.hidden && e.key === "Escape") closeTag();
@@ -2587,7 +2711,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   renderToggle();
 
   /* ---------- 플래시 대상 ---------- */
-  var FX_SEL = ".btn, .nav-links a, .drawer-nav a, .g-card, .call-big, a.contact-row, .filter-btn, .brand, .footer-tel, .fi-link, .menu-btn, .to-top, .modal-nav, .modal-close, .sound-toggle, .svc-tag, .tag-close";
+  var FX_SEL = ".btn, .nav-links a, .drawer-nav a, .g-card, .call-big, a.contact-row, .filter-btn, .brand, .footer-tel, .fi-link, .menu-btn, .to-top, .modal-nav, .modal-close, .sound-toggle, .svc-tag, .tag-close, .tag-back, .modal-back";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function spawnFlash(el, x, y){
