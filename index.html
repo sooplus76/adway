@@ -237,9 +237,9 @@ header.site.scrolled{
 .hero-cta .btn-ghost svg{color:var(--gold)}
 .hero-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:20px;
   border-top:1px solid rgba(255,255,255,.14);padding-top:18px;padding-bottom:22px}
-.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px 30px;margin:0;padding:0}
-.hero-facts li{display:inline-flex;align-items:baseline;gap:9px;font-size:13.5px;letter-spacing:.02em;color:rgba(244,241,234,.84)}
-.hero-facts .hf-num{font-family:"Bodoni Moda", "Pretendard", serif;font-size:12px;letter-spacing:.06em;color:var(--gold)}
+.hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:12px 34px;margin:0;padding:0}
+.hero-facts li{display:inline-flex;align-items:baseline;gap:10px;font-size:16px;font-weight:500;letter-spacing:.01em;line-height:1.55;color:rgba(244,241,234,.95);text-shadow:0 1px 10px rgba(8,9,12,.6)}
+.hero-facts .hf-num{font-family:"Bodoni Moda", "Pretendard", serif;font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--gold-2)}
 .scroll-cue{display:inline-flex;align-items:center;gap:12px;flex:none;font-size:10px;letter-spacing:.26em;color:var(--muted)}
 .scroll-line{position:relative;display:block;width:1px;height:34px;overflow:hidden;background:rgba(214,179,106,.25)}
 .scroll-line::after{content:"";position:absolute;left:0;top:0;width:1px;height:42%;background:var(--gold-2);animation:scrollDrop 2.8s ease-in-out infinite}
@@ -249,17 +249,23 @@ header.site.scrolled{
   .hero-inner{padding-top:calc(var(--nav-h) + 40px);padding-bottom:24px}
   .hero-eyebrow{font-size:10.5px;letter-spacing:.2em;gap:10px;margin-bottom:18px}
   .hero-lead{margin-bottom:24px}
-  .hero-facts{gap:8px 18px}
-  .hero-facts li{font-size:12.5px}
+  .hero-facts{gap:10px 20px}
+  .hero-facts li{font-size:15.5px;gap:9px;line-height:1.5}
+  .hero-facts .hf-num{font-size:13.5px}
   .pc-br{display:none}
 }
 
 /* ---------- 흐르는 띠 ---------- */
 .ticker{overflow:hidden;background:#0A0C10;border-top:1px solid var(--gold-dim);border-bottom:1px solid var(--hair)}
-.ticker-track{display:flex;width:max-content;animation:tickerMove 52s linear infinite;padding:15px 0;will-change:transform}
+.ticker-track{display:flex;width:max-content;animation:tickerMove 52s linear infinite;padding:16px 0;will-change:transform}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker-track span{display:inline-flex;align-items:center;white-space:nowrap;font-size:12.5px;font-weight:500;letter-spacing:.2em;color:#B7B2A5}
-.ticker-track span::after{content:"";display:inline-block;width:4px;height:4px;margin-left:34px;background:var(--gold);opacity:.7;transform:rotate(45deg)}
+.ticker-track span{display:inline-flex;align-items:center;white-space:nowrap;font-size:18px;font-weight:600;letter-spacing:.14em;color:#EFEADD}
+.ticker-track span::after{content:"";display:inline-block;width:5px;height:5px;margin-left:30px;background:var(--gold);opacity:.85;transform:rotate(45deg)}
+@media (max-width:600px){
+  .ticker-track{padding:14px 0}
+  .ticker-track span{font-size:16px;letter-spacing:.1em}
+  .ticker-track span::after{margin-left:22px}
+}
 
 /* ---------- 섹션 ---------- */
 .section{position:relative;padding:clamp(66px, 9vw, 116px) 0}
@@ -289,13 +295,29 @@ header.site.scrolled{
 .svc-ico svg{width:100%;height:100%;display:block}
 .svc h3{margin:0 0 10px;font-size:clamp(21px, 2vw, 25px);font-weight:500;letter-spacing:-.02em;color:var(--ivory)}
 .svc p{margin:0 0 22px;color:var(--muted);font-size:15.5px;line-height:1.75}
-.svc-tags{list-style:none;display:flex;flex-wrap:wrap;gap:7px;margin:0;padding:0}
-.svc-tags li{font-size:12.5px;letter-spacing:.02em;color:#C9C4B8;padding:5px 11px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);border-radius:1px;line-height:1.4}
+.svc-tags{list-style:none;display:flex;flex-wrap:wrap;gap:9px;margin:0;padding:0}
+.svc-tags li{display:inline-flex;min-width:0}
+.svc-tag{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 11px 8px 14px;
+  font-size:14px;font-weight:500;letter-spacing:.015em;color:#DDD8CC;line-height:1.35;text-align:left;
+  background:rgba(214,179,106,.04);border:1px solid rgba(214,179,106,.28);border-radius:2px;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .25s, background .25s, color .25s, transform .2s}
+.svc-tag:hover,.svc-tag:focus-visible{border-color:var(--gold);color:var(--gold-2);background:rgba(214,179,106,.11)}
+.svc-tag:active{transform:scale(.97)}
+.svc-tag .st-ico{display:inline-grid;place-items:center;width:19px;height:19px;flex:none;
+  border:1px solid rgba(214,179,106,.5);border-radius:50%;
+  font-family:"Bodoni Moda", "Pretendard", serif;font-size:11.5px;line-height:1;color:var(--gold);
+  transition:border-color .25s, background .25s, color .25s}
+.svc-tag:hover .st-ico,.svc-tag:focus-visible .st-ico{background:var(--gold);color:#0E1014;border-color:var(--gold)}
+@media (max-width:600px){
+  .svc-tags{gap:8px}
+  .svc-tag{min-height:46px;font-size:14.5px;padding:10px 12px 10px 14px}
+}
 @media (max-width:720px){ .services{grid-template-columns:1fr} }
 
 /* ---------- 포트폴리오 ---------- */
 .filter-row{display:flex;gap:2px;margin:0 0 26px;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
-  border-bottom:1px solid var(--hair)}
+  border-bottom:1px solid var(--hair);scroll-margin-top:calc(var(--nav-h) + 16px)}
 .filter-row::-webkit-scrollbar{display:none}
 .filter-btn{position:relative;flex:none;min-height:48px;padding:10px 18px 14px;background:none;border:0;cursor:pointer;
   color:var(--muted);font-size:15px;font-weight:500;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
@@ -476,6 +498,38 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   .modal-nav{width:40px;height:40px}
 }
 
+/* ---------- 서비스 태그 설명 모달 ---------- */
+.tag-modal{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:16px}
+.tag-modal-backdrop{position:absolute;inset:0;background:rgba(5,6,8,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:fadeIn .3s ease}
+.tag-sheet{position:relative;width:min(560px,100%);max-height:min(90svh,90vh);overflow:auto;overscroll-behavior:contain;
+  background:#12151B;border:1px solid rgba(214,179,106,.32);border-radius:3px;
+  box-shadow:0 30px 90px rgba(0,0,0,.62);animation:popIn .38s cubic-bezier(.22,.61,.36,1);
+  padding:24px clamp(18px,3vw,26px) calc(22px + env(safe-area-inset-bottom, 0px))}
+.tag-close{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:2px;
+  background:rgba(14,16,20,.74);border:1px solid rgba(214,179,106,.42);color:var(--ivory);
+  display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:border-color .25s, color .25s}
+.tag-close:hover{border-color:var(--gold);color:var(--gold-2)}
+.tag-close svg{width:18px;height:18px}
+.tag-head{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-right:52px}
+.tag-badge{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(214,179,106,.38);padding:4px 10px;border-radius:1px}
+.tag-title{margin:0;font-size:clamp(22px,3.2vw,28px);font-weight:500;letter-spacing:-.02em;color:var(--ivory);line-height:1.3}
+.tag-desc{margin:14px 0 18px;color:#C9CCD4;font-size:15.5px;line-height:1.8}
+.tag-sub{margin:0 0 8px;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--muted)}
+.tag-rec{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 18px}
+.tag-rec span{display:inline-flex;align-items:center;min-height:30px;padding:5px 11px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.035);border-radius:1px;font-size:13px;color:#DDE0E6;line-height:1.3}
+.tag-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 20px}
+.tag-photo{margin:0;border:1px solid var(--hair);background:#08090C;overflow:hidden}
+.tag-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center}
+.tag-photo figcaption{padding:8px 10px;font-size:12px;line-height:1.5;color:#AEB2BC}
+.tag-actions{display:flex;flex-wrap:wrap;gap:10px}
+.tag-actions .btn{flex:1 1 180px;min-height:52px;font-size:15px;white-space:normal;text-align:center;line-height:1.35;padding-top:12px;padding-bottom:12px}
+@media (max-width:600px){
+  .tag-modal{padding:0;align-items:flex-end}
+  .tag-sheet{width:100%;max-height:88svh;border-left:0;border-right:0;border-bottom:0;border-radius:12px 12px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom, 0px))}
+  .tag-actions .btn{flex:1 1 100%}
+}
+
 /* ---------- 효과음 토글 ---------- */
 .sound-toggle{
   position:relative;display:inline-flex;align-items:center;justify-content:center;flex:none;
@@ -640,7 +694,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </div>
         <h3>간판 제작·시공</h3>
         <p>LED 채널 간판, 지주(폴) 간판, 대형 건물 외벽 로프·스카이차 시공까지.</p>
-        <ul class="svc-tags"><li>LED 채널</li><li>지주 간판</li><li>외벽 로프</li><li>프랜차이즈·상가·학원·공장</li></ul>
+        <ul class="svc-tags">
+          <li><button class="svc-tag" type="button" data-tag="led-channel" aria-haspopup="dialog" aria-label="LED 채널 설명 보기">LED 채널<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="pylon" aria-haspopup="dialog" aria-label="지주 간판 설명 보기">지주 간판<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="rope" aria-haspopup="dialog" aria-label="외벽 로프 설명 보기">외벽 로프<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="franchise" aria-haspopup="dialog" aria-label="프랜차이즈·상가·학원·공장 설명 보기">프랜차이즈·상가·학원·공장<span class="st-ico" aria-hidden="true">?</span></button></li>
+        </ul>
       </article>
 
       <article class="svc reveal" style="--d:80ms">
@@ -654,7 +713,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </div>
         <h3>간판 철거·보수</h3>
         <p>노후 간판 철거, LED 안정기(SMPS)·타이머 교체, 누전·점등 불량 긴급 보수.</p>
-        <ul class="svc-tags"><li>노후 간판 철거</li><li>SMPS·타이머 교체</li><li>누전·점등 불량</li><li>긴급 보수</li></ul>
+        <ul class="svc-tags">
+          <li><button class="svc-tag" type="button" data-tag="removal" aria-haspopup="dialog" aria-label="노후 간판 철거 설명 보기">노후 간판 철거<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="smps" aria-haspopup="dialog" aria-label="SMPS·타이머 교체 설명 보기">SMPS·타이머 교체<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="flicker" aria-haspopup="dialog" aria-label="누전·점등 불량 설명 보기">누전·점등 불량<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="emergency" aria-haspopup="dialog" aria-label="긴급 보수 설명 보기">긴급 보수<span class="st-ico" aria-hidden="true">?</span></button></li>
+        </ul>
       </article>
 
       <article class="svc reveal" style="--d:160ms">
@@ -670,7 +734,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </div>
         <h3>LED 전광판</h3>
         <p>실내·외 대형 LED 전광판 모듈 조립과 벽체 철골·배선 시공, 기존 전광판 수리.</p>
-        <ul class="svc-tags"><li>실내·외 전광판</li><li>모듈 조립</li><li>철골·배선</li><li>수리·교체</li></ul>
+        <ul class="svc-tags">
+          <li><button class="svc-tag" type="button" data-tag="led-display" aria-haspopup="dialog" aria-label="실내·외 전광판 설명 보기">실내·외 전광판<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="module" aria-haspopup="dialog" aria-label="모듈 조립 설명 보기">모듈 조립<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="steel-wiring" aria-haspopup="dialog" aria-label="철골·배선 설명 보기">철골·배선<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="led-repair" aria-haspopup="dialog" aria-label="수리·교체 설명 보기">수리·교체<span class="st-ico" aria-hidden="true">?</span></button></li>
+        </ul>
       </article>
 
       <article class="svc reveal" style="--d:240ms">
@@ -686,7 +755,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </div>
         <h3>304 HL 스텐 LED 강연대</h3>
         <p>자체 제작 프리미엄 스테인리스 LED 강연대(포디움). HDMI 케이블로 노트북 연결을 지원합니다.</p>
-        <ul class="svc-tags"><li>304 스테인리스</li><li>LED 점등</li><li>HDMI 연결</li><li>자체 제작</li></ul>
+        <ul class="svc-tags">
+          <li><button class="svc-tag" type="button" data-tag="steel304" aria-haspopup="dialog" aria-label="304 스테인리스 설명 보기">304 스테인리스<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="led-light" aria-haspopup="dialog" aria-label="LED 점등 설명 보기">LED 점등<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="hdmi" aria-haspopup="dialog" aria-label="HDMI 연결 설명 보기">HDMI 연결<span class="st-ico" aria-hidden="true">?</span></button></li>
+          <li><button class="svc-tag" type="button" data-tag="own-build" aria-haspopup="dialog" aria-label="자체 제작 설명 보기">자체 제작<span class="st-ico" aria-hidden="true">?</span></button></li>
+        </ul>
       </article>
     </div>
   </div>
@@ -1466,6 +1540,32 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   </div>
 </div>
 
+<!-- ================= 서비스 태그 설명 모달 ================= -->
+<div class="tag-modal" id="tagModal" role="dialog" aria-modal="true" aria-labelledby="tmTitle" hidden>
+  <div class="tag-modal-backdrop" id="tmBackdrop"></div>
+  <div class="tag-sheet" id="tmCard" tabindex="-1">
+    <button class="tag-close" type="button" id="tmClose" aria-label="닫기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="tag-head">
+      <span class="tag-badge" id="tmBadge">간판</span>
+      <h3 class="tag-title" id="tmTitle"></h3>
+    </div>
+    <p class="tag-desc" id="tmDesc"></p>
+    <p class="tag-sub">추천 업종·상황</p>
+    <div class="tag-rec" id="tmRec"></div>
+    <p class="tag-sub">애드웨이 실제 시공 사진</p>
+    <div class="tag-photos" id="tmPhotos"></div>
+    <div class="tag-actions">
+      <button class="btn btn-ghost" type="button" id="tmMore">관련 시공사례 보기</button>
+      <a class="btn btn-gold" href="tel:010-9887-0397">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        전화 상담 · 010-9887-0397
+      </a>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   "use strict";
@@ -1634,6 +1734,231 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (Math.abs(dx) > 48 && list.length > 1) step(dx < 0 ? 1 : -1);
     touchX = null;
   }, { passive:true });
+
+  /* ---------- 서비스 태그 설명 모달 ---------- */
+  var TAG_INFO = {
+    "led-channel": {
+      title:"LED 채널 간판", badge:"간판", cat:"sign",
+      desc:"알루미늄이나 아크릴로 글자 모양을 입체로 만들고, 그 안에 LED를 넣은 간판입니다. 낮에는 또렷한 입체 글자로, 밤에는 글자 안에서 빛이 나와 가게 이름이 선명하게 보입니다. 글자뿐 아니라 로고 모양 그대로도 제작할 수 있습니다.",
+      rec:["카페·음식점", "학원·병원", "프랜차이즈 매장"],
+      photos:[
+        { src:"img/deterrace-close.jpg", cap:"디테라스 · 채널 간판 근접" },
+        { src:"img/sign-misa-academy-out.jpg", cap:"수학싸부 미사학원 · 외부 LED 채널 간판" }
+      ]
+    },
+    "pylon": {
+      title:"지주 간판", badge:"간판", cat:"sign",
+      desc:"건물 밖 땅에 기둥(폴)을 세워 높이 다는 간판입니다. 멀리서나 도로변을 지나는 차 안에서도 가게가 한눈에 보여, 주차장이 넓거나 도로에서 안쪽에 있는 매장에 잘 맞습니다. 양면으로 제작하면 어느 방향에서든 보입니다.",
+      rec:["도로변 매장", "주차장 있는 매장", "프랜차이즈·주유소"],
+      photos:[
+        { src:"img/cu-pole-lift.jpg", cap:"CU 여주풍요대로점 · 지주 간판 양중" },
+        { src:"img/sign-poolvilla-pylon.jpg", cap:"METAVERSE POOLVILLA · 입구 지주 사인" }
+      ]
+    },
+    "rope": {
+      title:"외벽 로프·스카이차 시공", badge:"간판", cat:"sign",
+      desc:"크고 높은 건물 외벽에 간판을 다는 작업으로, 자체 스카이차와 로프 고소 작업을 함께 활용합니다. 건물 높이에 맞춰 안전하게 양중·고정하기 때문에 고층 상가나 대형 건물 외벽 사인도 직접 시공합니다.",
+      rec:["고층 건물", "대형 외벽 사인", "풀빌라·공장·상가"],
+      photos:[
+        { src:"img/deterrace-rope.jpg", cap:"디테라스 · 외벽 로프 고소작업" },
+        { src:"img/sign-gorilla-camping-skylift.jpg", cap:"고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" }
+      ]
+    },
+    "franchise": {
+      title:"프랜차이즈·상가·학원·공장", badge:"간판", cat:"sign",
+      desc:"본사 브랜드 가이드에 맞춘 프랜차이즈 매장 간판부터 일반 상가, 학원, 공장 외벽 사인까지 현장에 맞게 제작·시공합니다. 여러 지점이나 건물 전체 간판도 한 팀이 순서대로 맡아 마감할 수 있습니다.",
+      rec:["프랜차이즈 가맹점", "학원·병원", "공장·물류센터"],
+      photos:[
+        { src:"img/cu-complete.jpg", cap:"CU 여주풍요대로점 · 간판 완성" },
+        { src:"img/sign-gorilla-camping-complete.jpg", cap:"고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" }
+      ]
+    },
+    "removal": {
+      title:"노후 간판 철거", badge:"간판", cat:"sign",
+      desc:"오래돼 낡았거나 새 간판으로 바꾸면서 떼어내야 하는 간판을 스카이차로 안전하게 철거합니다. 철거 뒤 벽면 마감과 새 간판 설치까지 이어서 진행할 수 있어, 폐자재 처리와 재시공을 한 번에 맡길 수 있습니다.",
+      rec:["간판 교체 예정", "폐업·리모델링", "노후 상가"],
+      photos:[
+        { src:"img/sign-gorilla-camping-skylift.jpg", cap:"고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" },
+        { src:"img/deterrace-rope.jpg", cap:"디테라스 · 외벽 로프 고소작업" }
+      ]
+    },
+    "smps": {
+      title:"SMPS·타이머 교체", badge:"간판", cat:"sign",
+      desc:"SMPS는 220V 전기를 LED용 12V로 바꿔 주는 전원장치(안정기)입니다. 이 장치가 고장 나면 간판 일부가 안 켜지거나 깜빡이므로, 같은 규격으로 교체하고 타이머를 함께 정리해 켜짐·꺼짐 시간을 자동으로 맞춥니다.",
+      rec:["간판 일부가 안 켜질 때", "밤낮 점등 시간 설정", "오래된 간판"],
+      photos:[
+        { src:"img/power-box.jpg", cap:"간판 전기 배선 · 타이머·LED 컨버터" },
+        { src:"img/led-buyeo-localfood-wiring.jpg", cap:"부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" }
+      ]
+    },
+    "flicker": {
+      title:"누전·점등 불량", badge:"간판", cat:"sign",
+      desc:"간판이 깜빡이거나 일부만 켜지고, 전기 누전이 의심될 때 원인을 현장에서 점검합니다. 배선·컨버터·모듈 불량을 찾아 필요한 부분만 교체하고 누전 부위를 정리해 안전하게 다시 켜집니다.",
+      rec:["간판 깜빡임", "일부 글자만 꺼짐", "누전·차단기 내려감"],
+      photos:[
+        { src:"img/power-box.jpg", cap:"간판 전기 배선 · 타이머·LED 컨버터" },
+        { src:"img/deterrace-night.jpg", cap:"디테라스 · 야간 LED 점등" }
+      ]
+    },
+    "emergency": {
+      title:"긴급 보수", badge:"간판", cat:"sign",
+      desc:"영업 중 갑자기 간판이 꺼지거나 떨어질 것 같을 때, 점등 불량·전원 문제·고정 상태를 빠르게 확인해 응급 조치와 보수를 진행합니다. 현장 상황을 사진으로 보내 주시면 필요한 자재를 챙겨 바로 출동합니다.",
+      rec:["갑자기 간판이 꺼졌을 때", "비바람 뒤 간판 손상", "영업 중 긴급 상황"],
+      photos:[
+        { src:"img/sign-cu-corner-sky.jpg", cap:"CU 편의점 · 코너 간판 스카이차 시공" },
+        { src:"img/power-box.jpg", cap:"간판 전기 배선 · 타이머·LED 컨버터" }
+      ]
+    },
+    "led-display": {
+      title:"실내·외 전광판", badge:"전광판", cat:"led",
+      desc:"실내 매장 안내판부터 건물 외벽 대형 전광판까지, 크기와 설치 환경에 맞춰 LED 전광판을 제작·시공합니다. 날씨·행사·가격 같은 문구를 원격으로 바꿀 수 있어 홍보 효과가 큽니다.",
+      rec:["농협·마트·병원", "외벽 홍보 전광판", "약국 시계·날짜"],
+      photos:[
+        { src:"img/led-buyeo-localfood-complete.jpg", cap:"부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" },
+        { src:"img/led-pharmacy-clock.jpg", cap:"마석 정문약국 · 외벽 LED 시계·날짜 전광판" }
+      ]
+    },
+    "module": {
+      title:"모듈 조립", badge:"전광판", cat:"led",
+      desc:"LED 전광판은 정사각형 LED 모듈을 판넬에 촘촘히 조립해 만듭니다. 원하는 크기(장수·열수)와 해상도(P10 등)에 맞춰 모듈을 배열하고, 각 모듈을 연결해 하나의 화면으로 맞춥니다.",
+      rec:["전광판 신규 제작", "시계·날짜 전광판", "대형 화면"],
+      photos:[
+        { src:"img/led-module.jpg", cap:"LED 전광판 · 모듈 조립" },
+        { src:"img/led-buyeo-localfood-skylift.jpg", cap:"부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" }
+      ]
+    },
+    "steel-wiring": {
+      title:"철골·배선", badge:"전광판", cat:"led",
+      desc:"건물 외벽에 전광판을 매달기 위한 철골 프레임과 점검 통로를 먼저 설치하고, SMPS·컨트롤러 배선을 정리합니다. 스카이차로 자재를 올려 조립하기 때문에 고층 외벽도 안전하게 시공합니다.",
+      rec:["건물 외벽 설치", "대형 전광판", "점검 통로 필요한 현장"],
+      photos:[
+        { src:"img/led-buyeo-localfood-frame.jpg", cap:"부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" },
+        { src:"img/led-buyeo-localfood-wiring.jpg", cap:"부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" }
+      ]
+    },
+    "led-repair": {
+      title:"수리·교체", badge:"전광판", cat:"led",
+      desc:"오래된 전광판의 꺼진 모듈, 고장 난 컨트롤러·전원장치를 현장에서 확인하고 교체합니다. 기존 철골과 배선은 살리면서 필요한 모듈만 바꿔 비용을 줄일 수 있습니다.",
+      rec:["전광판 일부 꺼짐", "화면 깨짐·색 이상", "기존 전광판 연장"],
+      photos:[
+        { src:"img/led-buyeo-localfood-wiring.jpg", cap:"부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" },
+        { src:"img/led-clock-p10-4880.jpg", cap:"P10mm LED 시계 전광판 · 5단 30열 (4880×880)" }
+      ]
+    },
+    "steel304": {
+      title:"304 스테인리스", badge:"스탠드", cat:"stand",
+      desc:"강연대 몸체를 304 스테인리스 판으로 직접 가공해 만듭니다. 녹이 잘 슬지 않고 광택이 고급스러워 행사장·강연장·기관 로비에 오래 쓰기 좋습니다.",
+      rec:["강연장·세미나", "기관·기업 로비", "행사 사회자"],
+      photos:[
+        { src:"img/lectern-side.jpg", cap:"304 HL 스텐 LED 강연대 · 상판·측면" },
+        { src:"img/lectern-ks.jpg", cap:"KS GROUP · 스텐 LED 강연대" }
+      ]
+    },
+    "led-light": {
+      title:"LED 점등", badge:"스탠드", cat:"stand",
+      desc:"강연대 홈 안쪽에 LED를 넣어 로고나 상호가 은은하게 빛나도록 제작합니다. 어두운 강연장에서도 연사가 돋보이고, 브랜드 각인과 함께 깔끔한 마감을 냅니다.",
+      rec:["강연·발표 행사", "브랜드 로고 각인", "로비 포토존"],
+      photos:[
+        { src:"img/lectern-afg.jpg", cap:"AFG · 304 HL 스텐 LED 강연대" },
+        { src:"img/lectern-test.jpg", cap:"스텐 LED 강연대 · 점등 테스트" }
+      ]
+    },
+    "hdmi": {
+      title:"HDMI 연결", badge:"스탠드", cat:"stand",
+      desc:"강연대 후면에 HDMI 케이블을 연결해 노트북 화면을 무대 모니터나 빔프로젝터로 보낼 수 있습니다. 전원·케이블을 미리 정리해 두어 행사 당일 바로 사용할 수 있습니다.",
+      rec:["노트북 발표", "세미나·교육", "기업 행사"],
+      photos:[
+        { src:"img/lectern-rear.jpg", cap:"스텐 LED 강연대 · 후면 HDMI 연결" },
+        { src:"img/lectern-afg-duo.jpg", cap:"AFG · 스텐 LED 강연대 2대 현장 설치" }
+      ]
+    },
+    "own-build": {
+      title:"자체 제작", badge:"스탠드", cat:"stand",
+      desc:"중간 유통 없이 애드웨이 공장에서 직접 제작해, 높이·기울기·로고 각인까지 원하는 사양으로 맞춥니다. 제작 후 점등 테스트를 거쳐 납품하고 현장 설치까지 진행합니다.",
+      rec:["주문제작", "기관·학교 납품", "대량 발주"],
+      photos:[
+        { src:"img/lectern-factory-test.jpg", cap:"스텐 LED 강연대 · 공장 직영 제작·점등 테스트" },
+        { src:"img/lectern-side.jpg", cap:"304 HL 스텐 LED 강연대 · 상판·측면" }
+      ]
+    }
+  };
+
+  var tagModal = document.getElementById("tagModal");
+  var tmCard = document.getElementById("tmCard");
+  var tmBadge = document.getElementById("tmBadge");
+  var tmTitle = document.getElementById("tmTitle");
+  var tmDesc = document.getElementById("tmDesc");
+  var tmRec = document.getElementById("tmRec");
+  var tmPhotos = document.getElementById("tmPhotos");
+  var tmClose = document.getElementById("tmClose");
+  var tmBackdrop = document.getElementById("tmBackdrop");
+  var tmMore = document.getElementById("tmMore");
+  var tagLastFocus = null;
+
+  function renderTag(info){
+    tmBadge.textContent = info.badge;
+    tmTitle.textContent = info.title;
+    tmDesc.textContent = info.desc;
+    tmRec.innerHTML = "";
+    info.rec.forEach(function(t){
+      var s = document.createElement("span");
+      s.textContent = t;
+      tmRec.appendChild(s);
+    });
+    tmPhotos.innerHTML = "";
+    info.photos.forEach(function(ph){
+      var f = document.createElement("figure");
+      f.className = "tag-photo";
+      var im = document.createElement("img");
+      im.src = ph.src;
+      im.alt = ph.cap;
+      im.loading = "lazy";
+      im.decoding = "async";
+      var fc = document.createElement("figcaption");
+      fc.textContent = ph.cap;
+      f.appendChild(im);
+      f.appendChild(fc);
+      tmPhotos.appendChild(f);
+    });
+    tmMore.dataset.cat = info.cat;
+  }
+  function openTag(btn){
+    if (!tagModal || !btn) return;
+    var info = TAG_INFO[btn.dataset.tag];
+    if (!info) return;
+    tagLastFocus = document.activeElement || btn;
+    renderTag(info);
+    tagModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    tmCard.scrollTop = 0;
+    tmCard.focus({ preventScroll:true });
+  }
+  function closeTag(){
+    if (!tagModal || tagModal.hidden) return;
+    tagModal.hidden = true;
+    if ((!modal || modal.hidden) && (!drawer || drawer.hidden)) document.body.style.overflow = "";
+    if (tagLastFocus && tagLastFocus.focus) tagLastFocus.focus({ preventScroll:true });
+  }
+  if (tagModal){
+    Array.prototype.forEach.call(document.querySelectorAll(".svc-tag"), function(b){
+      b.addEventListener("click", function(){ openTag(b); });
+    });
+    tmClose.addEventListener("click", closeTag);
+    tmBackdrop.addEventListener("click", closeTag);
+    tmMore.addEventListener("click", function(){
+      var cat = tmMore.dataset.cat || "all";
+      closeTag();
+      applyFilter(cat);
+      var row = document.querySelector(".filter-row");
+      if (row && row.scrollIntoView){
+        var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+        row.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block:"start" });
+      }
+    });
+    document.addEventListener("keydown", function(e){
+      if (!tagModal.hidden && e.key === "Escape") closeTag();
+    });
+  }
 })();
 </script>
 <script>
@@ -2261,7 +2586,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   renderToggle();
 
   /* ---------- 플래시 대상 ---------- */
-  var FX_SEL = ".btn, .nav-links a, .drawer-nav a, .g-card, .call-big, a.contact-row, .filter-btn, .brand, .footer-tel, .fi-link, .menu-btn, .to-top, .modal-nav, .modal-close, .sound-toggle";
+  var FX_SEL = ".btn, .nav-links a, .drawer-nav a, .g-card, .call-big, a.contact-row, .filter-btn, .brand, .footer-tel, .fi-link, .menu-btn, .to-top, .modal-nav, .modal-close, .sound-toggle, .svc-tag, .tag-close";
   var reduced = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 
   function spawnFlash(el, x, y){
@@ -2313,6 +2638,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     var tone = 1240;
     if (el.closest(".filter-btn")) tone = 880;       /* 카테고리 탭: 조금 낮게 */
     else if (el.closest(".g-card")) tone = 1080;     /* 포트폴리오 카드 */
+    else if (el.closest(".svc-tag")) tone = 1120;    /* 서비스 태그 설명 버튼 */
     playClick(tone);
   }, true);
 })();
