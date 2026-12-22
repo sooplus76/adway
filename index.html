@@ -521,7 +521,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       </a>
     </nav>
     <div class="nav-actions">
-      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="효과음 켜짐 — 효과음 끄기" title="효과음 켜기/끄기">
+      <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="버튼 소리 켜짐 — 소리 끄기" title="버튼 소리 켜기/끄기">
         <svg class="st-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4z"/><path d="M15.4 9.1a4.1 4.1 0 0 1 0 5.8"/><path d="M18 6.6a7.4 7.4 0 0 1 0 10.8"/></svg>
         <svg class="st-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 3.8V5.7L7.4 9.5H4z"/><path d="m15.8 9.4 5 5.2M20.8 9.4l-5 5.2"/></svg>
       </button>
@@ -682,7 +682,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     <div class="sec-head reveal">
       <p class="sec-kicker"><span class="sec-idx">02</span><span class="sec-rule" aria-hidden="true"></span><span class="sec-label">PORTFOLIO <i>·</i> 시공 포트폴리오</span></p>
       <h2>직접 시공한 현장을<br>사진으로 보세요</h2>
-      <p>사진을 누르면 크게 볼 수 있습니다. 카테고리 버튼으로 골라 보셔도 좋아요.</p>
+      <p>사진을 누르면 크게 볼 수 있습니다. 간판·전광판·스탠드 카테고리 버튼으로 골라 보셔도 좋아요.</p>
       <a class="btn btn-line blog-btn" href="https://mystory8019.tistory.com" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h10M7 13h7"/></svg>
         시공사례 블로그 더 보기
@@ -692,18 +692,90 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 
     <div class="filter-row" role="group" aria-label="포트폴리오 카테고리">
       <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체 <span class="count">47</span></button>
-      <button class="filter-btn" type="button" data-filter="sign" aria-pressed="false">간판 시공 <span class="count">30</span></button>
+      <button class="filter-btn" type="button" data-filter="sign" aria-pressed="false">간판 <span class="count">30</span></button>
       <button class="filter-btn" type="button" data-filter="led" aria-pressed="false">전광판 <span class="count">10</span></button>
-      <button class="filter-btn" type="button" data-filter="lectern" aria-pressed="false">강연대 <span class="count">7</span></button>
+      <button class="filter-btn" type="button" data-filter="stand" aria-pressed="false">스탠드 <span class="count">7</span></button>
     </div>
 
     <div class="gallery" id="gallery">
-      <!-- 간판 시공 -->
+      <!-- 간판 -->
+      <button class="g-card wide" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" data-desc="의정부 고릴라캠핑 매장 건물의 3층 상단과 1~2층 정·측면까지 노란색 &#x27;고릴라 캠핑&#x27; 간판을 모두 시공한 완성 전경입니다." data-img="img/sign-gorilla-camping-complete.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-complete.jpg" alt="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료</span>
+            <span class="g-sub">3층 상단 + 1~2층 정·측면 간판 완성</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" data-desc="기존 간판 자리에 새 간판을 달기 위해 스카이차를 건물 앞에 세우고 붐대를 상단까지 올린 모습입니다." data-img="img/sign-gorilla-camping-skylift.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-skylift.jpg" alt="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 스카이차 고소 작업 준비</span>
+            <span class="g-sub">스카이차로 상단 고소 작업 준비</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" data-desc="스카이차로 건물 상단까지 올라가 &#x27;의정부 고릴라 캠핑 고캠 1호점&#x27; 노란색 간판을 설치하는 작업입니다." data-img="img/sign-gorilla-camping-install.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-install.jpg" alt="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치</span>
+            <span class="g-sub">스카이차로 고캠 1호점 간판 설치</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 상단 간판 작업 측면" data-desc="건물 측면에서 바라본 상단 간판 작업 모습입니다. 스카이차 작업대에서 고캠 1호점 간판을 설치하고 있습니다." data-img="img/sign-gorilla-camping-side.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-side.jpg" alt="고릴라캠핑 의정부점 · 상단 간판 작업 측면" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 상단 간판 작업 측면</span>
+            <span class="g-sub">건물 측면에서 본 상단 간판 작업</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" data-desc="1층 매장 전면에 어닝과 간판을 시공하기 위해 스카이차 작업대를 올리고 작업하는 현장입니다." data-img="img/sign-gorilla-camping-awning.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-awning.jpg" alt="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업</span>
+            <span class="g-sub">1층 매장 전면 어닝·간판 고소 작업</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" data-desc="1층 매장 입구 위에 어닝을 설치하고 전면 유리와 함께 마감을 마친 모습입니다." data-img="img/sign-gorilla-camping-entrance.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-entrance.jpg" alt="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">간판</span>
+            <span class="g-title">고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료</span>
+            <span class="g-sub">1층 입구 어닝 설치 완료</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
       <button class="g-card" type="button" data-cat="sign" data-title="수학싸부 미사학원 · 외부 LED 채널 간판" data-desc="학원 건물 외벽에 브랜드 로고와 상호를 LED 채널 간판으로 시공한 야간 모습입니다." data-img="img/sign-misa-academy-out.jpg">
         <span class="g-thumb">
           <img src="img/sign-misa-academy-out.jpg" alt="수학싸부 미사학원 · 외부 LED 채널 간판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">수학싸부 미사학원 · 외부 LED 채널 간판</span>
             <span class="g-sub">건물 외벽에 브랜드 LED 채널 간판 시공</span>
           </span>
@@ -715,7 +787,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-misa-academy-in.jpg" alt="수학싸부 미사학원 · 실내 LED 채널 간판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">수학싸부 미사학원 · 실내 LED 채널 간판</span>
             <span class="g-sub">학원 입구 안쪽 LED 채널 간판</span>
           </span>
@@ -727,7 +799,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-dears-hair.jpg" alt="dears HAIR &amp; LIFE · 후광 채널 간판" loading="lazy" decoding="async" style="object-position:center 45%">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">dears HAIR &amp; LIFE · 후광 채널 간판</span>
             <span class="g-sub">화이트 타일 벽면 후광 채널 간판</span>
           </span>
@@ -739,7 +811,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-ramond-hair.jpg" alt="RAMOND HAIR · NAIL HANI · 골드 스텐 간판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">RAMOND HAIR · NAIL HANI · 골드 스텐 간판</span>
             <span class="g-sub">골드 스텐 판넬 + LED 채널 간판</span>
           </span>
@@ -751,7 +823,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-daldal-zoo.jpg" alt="달달하:ZOO 카페 · 채널 간판 + 스카이차 시공" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">달달하:ZOO 카페 · 채널 간판 + 스카이차 시공</span>
             <span class="g-sub">기린 캐릭터 채널 간판, 스카이차 고소 시공</span>
           </span>
@@ -763,7 +835,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-poolvilla-wide.jpg" alt="METAVERSE POOLVILLA · 풀빌라 외벽 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">METAVERSE POOLVILLA · 풀빌라 외벽 사인</span>
             <span class="g-sub">풀빌라 3개 동 외벽 사인 시공</span>
           </span>
@@ -775,7 +847,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-poolvilla-pylon.jpg" alt="METAVERSE POOLVILLA · 입구 지주 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">METAVERSE POOLVILLA · 입구 지주 사인</span>
             <span class="g-sub">입구 양면 지주 사인 설치</span>
           </span>
@@ -787,7 +859,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-share-pilates.jpg" alt="Share Pilates · 블랙 스카시·간접조명 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">Share Pilates · 블랙 스카시·간접조명 사인</span>
             <span class="g-sub">블랙 스카시 글자 + 간접조명</span>
           </span>
@@ -799,7 +871,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-zzangfit-neon.jpg" alt="짱핏 · LED 네온사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">짱핏 · LED 네온사인</span>
             <span class="g-sub">LED 네온사인 로고 제작·설치</span>
           </span>
@@ -811,7 +883,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-bravo-plaque.jpg" alt="브라보 청평 · 곡면 스텐 명판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">브라보 청평 · 곡면 스텐 명판</span>
             <span class="g-sub">곡면 스텐 컬러 에칭 명판</span>
           </span>
@@ -823,7 +895,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-danggok-plaque.jpg" alt="당곡중학교 · 황동 현판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">당곡중학교 · 황동 현판</span>
             <span class="g-sub">남색 바탕 + 황동 입체 글자 현판</span>
           </span>
@@ -835,7 +907,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/sign-cu-corner-sky.jpg" alt="CU 편의점 · 코너 간판 스카이차 시공" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">CU 편의점 · 코너 간판 스카이차 시공</span>
             <span class="g-sub">코너형 CU LED 간판, 야간 스카이차 시공</span>
           </span>
@@ -847,7 +919,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/cu-complete.jpg" alt="CU 여주풍요대로점 간판 완성 전경" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">CU 여주풍요대로점 · 간판 완성</span>
             <span class="g-sub">코너형 매장 외벽을 따라 브랜드 간판을 시공한 완성 전경</span>
           </span>
@@ -859,7 +931,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/cu-pole-lift.jpg" alt="CU 여주풍요대로점 지주 간판 양중 현장" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">CU 여주풍요대로점 · 지주 간판 양중</span>
             <span class="g-sub">높은 지주 위로 간판을 올리는 고소 작업</span>
           </span>
@@ -871,7 +943,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/deterrace-night.jpg" alt="디테라스 야간 LED 간판 점등" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">디테라스 · 야간 LED 점등</span>
             <span class="g-sub">외벽 로고와 입체 글자 간판을 LED로 밝힌 야간 모습</span>
           </span>
@@ -883,7 +955,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/deterrace-logo.jpg" alt="디테라스 외벽 로고 간판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">디테라스 · 외벽 로고 간판</span>
             <span class="g-sub">건물 외벽에 로고와 입체 글자를 올린 간판</span>
           </span>
@@ -895,7 +967,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/deterrace-rope.jpg" alt="디테라스 외벽 로프 고소작업" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">디테라스 · 외벽 로프 고소작업</span>
             <span class="g-sub">로프를 걸고 외벽 고소 작업으로 시공</span>
           </span>
@@ -907,7 +979,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/deterrace-close.jpg" alt="디테라스 채널 간판 근접" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">디테라스 · 채널 간판 근접</span>
             <span class="g-sub">입체 채널 글자 마감을 가까이에서 확인</span>
           </span>
@@ -919,7 +991,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/cu-day.jpg" alt="CU 여주풍요대로점 주간 전경" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">CU 여주풍요대로점 · 주간 전경</span>
             <span class="g-sub">하늘색 외벽과 보라·연두 간판이 또렷한 주간 모습</span>
           </span>
@@ -931,7 +1003,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/meat-sign.jpg" alt="착한정육점 LED 채널 간판" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">착한정육점 · LED 채널 간판</span>
             <span class="g-sub">상가 전면에 LED 채널 간판 시공</span>
           </span>
@@ -943,7 +1015,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/estation-sign.jpg" alt="이스테이션 공장 외벽 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">이스테이션 · 공장 외벽 사인</span>
             <span class="g-sub">공장 건물 외벽에 대형 사인 시공</span>
           </span>
@@ -955,7 +1027,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/peony-sign.jpg" alt="피오니 아트 스튜디오 외벽 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">피오니 아트 스튜디오 · 외벽 사인</span>
             <span class="g-sub">건물 외벽에 로고와 채널 간판 시공</span>
           </span>
@@ -967,7 +1039,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/mihaq-panel.jpg" alt="MIHAOQ 입체 판넬 사인" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">MIHAOQ · 입체 판넬 사인</span>
             <span class="g-sub">타일 외벽에 입체 판넬 사인을 깔끔하게 마감</span>
           </span>
@@ -979,7 +1051,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         <span class="g-thumb">
           <img src="img/power-box.jpg" alt="간판 전기 배선 타이머와 LED 컨버터 방수 배전함" loading="lazy" decoding="async" style="object-position:center 45%">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
+            <span class="g-cat">간판</span>
             <span class="g-title">간판 전기 배선 · 타이머·컨버터</span>
             <span class="g-sub">방수 배전함 안에 타이머와 LED 컨버터(SMPS) 정리</span>
           </span>
@@ -987,74 +1059,67 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card wide" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" data-desc="의정부 고릴라캠핑 매장 건물의 3층 상단과 1~2층 정·측면까지 노란색 &#x27;고릴라 캠핑&#x27; 간판을 모두 시공한 완성 전경입니다." data-img="img/sign-gorilla-camping-complete.jpg">
+      <!-- 전광판 -->
+      <button class="g-card wide" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" data-desc="부여농협 로컬푸드직매장 건물 외벽에 대형 LED 전광판을 설치하고 점등을 마친 모습입니다. 전광판 화면에는 &#x27;굿뜨래 표고버섯 / Shiitake mushroom&#x27; 홍보 영상이 송출됩니다." data-img="img/led-buyeo-localfood-complete.jpg">
         <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-complete.jpg" alt="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" loading="lazy" decoding="async">
+          <img src="img/led-buyeo-localfood-complete.jpg" alt="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료</span>
-            <span class="g-sub">3층 상단 + 1~2층 정·측면 간판 완성</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" data-desc="기존 간판 자리에 새 간판을 달기 위해 스카이차를 건물 앞에 세우고 붐대를 상단까지 올린 모습입니다." data-img="img/sign-gorilla-camping-skylift.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-skylift.jpg" alt="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 스카이차 고소 작업 준비</span>
-            <span class="g-sub">스카이차로 상단 고소 작업 준비</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" data-desc="스카이차로 건물 상단까지 올라가 &#x27;의정부 고릴라 캠핑 고캠 1호점&#x27; 노란색 간판을 설치하는 작업입니다." data-img="img/sign-gorilla-camping-install.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-install.jpg" alt="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치</span>
-            <span class="g-sub">스카이차로 고캠 1호점 간판 설치</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 상단 간판 작업 측면" data-desc="건물 측면에서 바라본 상단 간판 작업 모습입니다. 스카이차 작업대에서 고캠 1호점 간판을 설치하고 있습니다." data-img="img/sign-gorilla-camping-side.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-side.jpg" alt="고릴라캠핑 의정부점 · 상단 간판 작업 측면" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 상단 간판 작업 측면</span>
-            <span class="g-sub">건물 측면에서 본 상단 간판 작업</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" data-desc="1층 매장 전면에 어닝과 간판을 시공하기 위해 스카이차 작업대를 올리고 작업하는 현장입니다." data-img="img/sign-gorilla-camping-awning.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-awning.jpg" alt="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업</span>
-            <span class="g-sub">1층 매장 전면 어닝·간판 고소 작업</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" data-desc="1층 매장 입구 위에 어닝을 설치하고 전면 유리와 함께 마감을 마친 모습입니다." data-img="img/sign-gorilla-camping-entrance.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-entrance.jpg" alt="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판 시공</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료</span>
-            <span class="g-sub">1층 입구 어닝 설치 완료</span>
+            <span class="g-cat">전광판</span>
+            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료</span>
+            <span class="g-sub">외벽 대형 LED 전광판 점등 완료</span>
           </span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
         </span>
       </button>
 
-      <!-- 전광판 -->
+      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" data-desc="건물 상단 외벽에 LED 전광판을 고정할 철골 프레임과 내부 점검 통로를 먼저 설치하는 단계입니다. 스카이차를 올려 자재를 조립했습니다." data-img="img/led-buyeo-localfood-frame.jpg">
+        <span class="g-thumb">
+          <img src="img/led-buyeo-localfood-frame.jpg" alt="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">전광판</span>
+            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치</span>
+            <span class="g-sub">전광판 고정용 철골 프레임과 점검 통로</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" data-desc="스카이차를 건물 상단까지 올려 철골 프레임에 대형 LED 모듈을 장착하는 고소 작업 현장입니다." data-img="img/led-buyeo-localfood-skylift.jpg">
+        <span class="g-thumb">
+          <img src="img/led-buyeo-localfood-skylift.jpg" alt="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">전광판</span>
+            <span class="g-title">부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착</span>
+            <span class="g-sub">스카이차로 대형 LED 모듈 고소 장착</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" data-desc="LED 전광판 상단 끝단을 따라 프레임 마감재를 정리하는 작업입니다. 스카이차 작업대에 올라 마무리했습니다." data-img="img/led-buyeo-localfood-finish.jpg">
+        <span class="g-thumb">
+          <img src="img/led-buyeo-localfood-finish.jpg" alt="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">전광판</span>
+            <span class="g-title">부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감</span>
+            <span class="g-sub">전광판 상단 프레임 마감</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" data-desc="전광판 뒤쪽 점검 통로에서 LED 모듈 결선과 컨트롤러 랙, SMPS 전원장치 배선을 정리하는 작업입니다." data-img="img/led-buyeo-localfood-wiring.jpg">
+        <span class="g-thumb">
+          <img src="img/led-buyeo-localfood-wiring.jpg" alt="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" loading="lazy" decoding="async">
+          <span class="g-caption">
+            <span class="g-cat">전광판</span>
+            <span class="g-title">부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선</span>
+            <span class="g-sub">점검 통로 케이블·컨트롤러·SMPS 배선</span>
+          </span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+      </button>
+
       <button class="g-card wide" type="button" data-cat="led" data-title="마석 정문약국 · 외벽 LED 시계·날짜 전광판" data-desc="약국 건물 코너 외벽에 P10mm LED 시계·날짜 전광판을 설치했습니다. 날짜와 시간이 한눈에 크게 보입니다." data-img="img/led-pharmacy-clock.jpg">
         <span class="g-thumb">
           <img src="img/led-pharmacy-clock.jpg" alt="마석 정문약국 · 외벽 LED 시계·날짜 전광판" loading="lazy" decoding="async">
@@ -1115,68 +1180,12 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card wide" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" data-desc="부여농협 로컬푸드직매장 건물 외벽에 대형 LED 전광판을 설치하고 점등을 마친 모습입니다. 전광판 화면에는 &#x27;굿뜨래 표고버섯 / Shiitake mushroom&#x27; 홍보 영상이 송출됩니다." data-img="img/led-buyeo-localfood-complete.jpg">
-        <span class="g-thumb">
-          <img src="img/led-buyeo-localfood-complete.jpg" alt="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료</span>
-            <span class="g-sub">외벽 대형 LED 전광판 점등 완료</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" data-desc="건물 상단 외벽에 LED 전광판을 고정할 철골 프레임과 내부 점검 통로를 먼저 설치하는 단계입니다. 스카이차를 올려 자재를 조립했습니다." data-img="img/led-buyeo-localfood-frame.jpg">
-        <span class="g-thumb">
-          <img src="img/led-buyeo-localfood-frame.jpg" alt="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치</span>
-            <span class="g-sub">전광판 고정용 철골 프레임과 점검 통로</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" data-desc="스카이차를 건물 상단까지 올려 철골 프레임에 대형 LED 모듈을 장착하는 고소 작업 현장입니다." data-img="img/led-buyeo-localfood-skylift.jpg">
-        <span class="g-thumb">
-          <img src="img/led-buyeo-localfood-skylift.jpg" alt="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착</span>
-            <span class="g-sub">스카이차로 대형 LED 모듈 고소 장착</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" data-desc="LED 전광판 상단 끝단을 따라 프레임 마감재를 정리하는 작업입니다. 스카이차 작업대에 올라 마무리했습니다." data-img="img/led-buyeo-localfood-finish.jpg">
-        <span class="g-thumb">
-          <img src="img/led-buyeo-localfood-finish.jpg" alt="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감</span>
-            <span class="g-sub">전광판 상단 프레임 마감</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-      <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" data-desc="전광판 뒤쪽 점검 통로에서 LED 모듈 결선과 컨트롤러 랙, SMPS 전원장치 배선을 정리하는 작업입니다." data-img="img/led-buyeo-localfood-wiring.jpg">
-        <span class="g-thumb">
-          <img src="img/led-buyeo-localfood-wiring.jpg" alt="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선</span>
-            <span class="g-sub">점검 통로 케이블·컨트롤러·SMPS 배선</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <!-- 강연대 -->
-      <button class="g-card" type="button" data-cat="lectern" data-title="AFG · 스텐 LED 강연대 2대 현장 설치" data-desc="AFG 로고를 각인한 304 HL 스텐 LED 강연대 2대를 현장에 설치하고 점등한 모습입니다." data-img="img/lectern-afg-duo.jpg">
+      <!-- 스탠드 -->
+      <button class="g-card" type="button" data-cat="stand" data-title="AFG · 스텐 LED 강연대 2대 현장 설치" data-desc="AFG 로고를 각인한 304 HL 스텐 LED 강연대 2대를 현장에 설치하고 점등한 모습입니다." data-img="img/lectern-afg-duo.jpg">
         <span class="g-thumb">
           <img src="img/lectern-afg-duo.jpg" alt="AFG · 스텐 LED 강연대 2대 현장 설치" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">AFG · 스텐 LED 강연대 2대 현장 설치</span>
             <span class="g-sub">AFG 로고 각인 강연대 2대 현장 설치</span>
           </span>
@@ -1184,11 +1193,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="lectern" data-title="스텐 LED 강연대 · 공장 직영 제작·점등 테스트" data-desc="공장 작업대 앞에서 조립을 마친 스텐 LED 강연대 2대의 점등을 확인하고 있습니다. 보호 필름을 벗기기 직전 제작 완료 모습입니다." data-img="img/lectern-factory-test.jpg">
+      <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 공장 직영 제작·점등 테스트" data-desc="공장 작업대 앞에서 조립을 마친 스텐 LED 강연대 2대의 점등을 확인하고 있습니다. 보호 필름을 벗기기 직전 제작 완료 모습입니다." data-img="img/lectern-factory-test.jpg">
         <span class="g-thumb">
           <img src="img/lectern-factory-test.jpg" alt="스텐 LED 강연대 · 공장 직영 제작·점등 테스트" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">스텐 LED 강연대 · 공장 직영 제작·점등 테스트</span>
             <span class="g-sub">공장 직영 조립 후 점등 테스트</span>
           </span>
@@ -1196,11 +1205,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card wide" type="button" data-cat="lectern" data-title="AFG · 304 HL 스텐 LED 강연대" data-desc="납품·설치를 마친 스테인리스 LED 강연대입니다. 홈 안쪽에 LED가 점등됩니다." data-img="img/lectern-afg.jpg">
+      <button class="g-card wide" type="button" data-cat="stand" data-title="AFG · 304 HL 스텐 LED 강연대" data-desc="납품·설치를 마친 스테인리스 LED 강연대입니다. 홈 안쪽에 LED가 점등됩니다." data-img="img/lectern-afg.jpg">
         <span class="g-thumb">
           <img src="img/lectern-afg.jpg" alt="AFG 304 HL 스텐 LED 강연대 납품 설치" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">AFG · 304 HL 스텐 LED 강연대</span>
             <span class="g-sub">납품·설치를 마친 스테인리스 LED 강연대</span>
           </span>
@@ -1208,11 +1217,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="lectern" data-title="KS GROUP · 스텐 LED 강연대" data-desc="KS GROUP 로고를 넣어 납품·설치한 LED 강연대입니다." data-img="img/lectern-ks.jpg">
+      <button class="g-card" type="button" data-cat="stand" data-title="KS GROUP · 스텐 LED 강연대" data-desc="KS GROUP 로고를 넣어 납품·설치한 LED 강연대입니다." data-img="img/lectern-ks.jpg">
         <span class="g-thumb">
           <img src="img/lectern-ks.jpg" alt="KS GROUP 스텐 LED 강연대 납품 설치" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">KS GROUP · 스텐 LED 강연대</span>
             <span class="g-sub">로고를 넣어 납품·설치한 LED 강연대</span>
           </span>
@@ -1220,11 +1229,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="lectern" data-title="304 HL 스텐 LED 강연대 · 상판·측면" data-desc="경사진 상판 옆에서 내려다본 제작 중 모습입니다. 스테인리스 판을 직접 가공해 만듭니다." data-img="img/lectern-side.jpg">
+      <button class="g-card" type="button" data-cat="stand" data-title="304 HL 스텐 LED 강연대 · 상판·측면" data-desc="경사진 상판 옆에서 내려다본 제작 중 모습입니다. 스테인리스 판을 직접 가공해 만듭니다." data-img="img/lectern-side.jpg">
         <span class="g-thumb">
           <img src="img/lectern-side.jpg" alt="304 HL 스텐 LED 강연대 상판과 측면" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">304 HL 스텐 LED 강연대 · 상판·측면</span>
             <span class="g-sub">경사 상판 옆에서 본 제작 중 모습</span>
           </span>
@@ -1232,11 +1241,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="lectern" data-title="스텐 LED 강연대 · 후면 HDMI 연결" data-desc="후면에 HDMI 케이블을 연결해 노트북 화면을 띄울 수 있습니다." data-img="img/lectern-rear.jpg">
+      <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 후면 HDMI 연결" data-desc="후면에 HDMI 케이블을 연결해 노트북 화면을 띄울 수 있습니다." data-img="img/lectern-rear.jpg">
         <span class="g-thumb">
           <img src="img/lectern-rear.jpg" alt="스텐 LED 강연대 후면 HDMI 케이블 연결" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">스텐 LED 강연대 · 후면 HDMI 연결</span>
             <span class="g-sub">HDMI 케이블로 노트북 화면 연결을 지원</span>
           </span>
@@ -1244,11 +1253,11 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="lectern" data-title="스텐 LED 강연대 · 점등 테스트" data-desc="제작 후 작업실에서 LED 점등을 테스트하는 모습입니다." data-img="img/lectern-test.jpg">
+      <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 점등 테스트" data-desc="제작 후 작업실에서 LED 점등을 테스트하는 모습입니다." data-img="img/lectern-test.jpg">
         <span class="g-thumb">
           <img src="img/lectern-test.jpg" alt="스텐 LED 강연대 점등 테스트" loading="lazy" decoding="async">
           <span class="g-caption">
-            <span class="g-cat">강연대</span>
+            <span class="g-cat">스탠드</span>
             <span class="g-title">스텐 LED 강연대 · 점등 테스트</span>
             <span class="g-sub">제작 후 작업실에서 LED 점등 테스트</span>
           </span>
@@ -1430,7 +1439,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       <span class="modal-count" id="mCount" aria-hidden="true"></span>
     </div>
     <div class="modal-body">
-      <span class="modal-cat" id="mCat">간판 시공</span>
+      <span class="modal-cat" id="mCat">간판</span>
       <h3 class="modal-title" id="mTitle"></h3>
       <p class="modal-desc" id="mDesc"></p>
       <div class="modal-cta">
@@ -1447,7 +1456,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 <script>
 (function(){
   "use strict";
-  var CAT_NAME = { sign:"간판 시공", led:"전광판", lectern:"강연대" };
+  var CAT_NAME = { sign:"간판", led:"전광판", stand:"스탠드" };
 
   /* ---------- 스크롤 등장 ---------- */
   var revealEls = document.querySelectorAll(".reveal");
@@ -2005,8 +2014,9 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 </script>
 <script>
 /* ============================================================
-   클릭 효과음(audio/click.mp3) + 샴페인 골드 플래시
-   · 아이폰에는 AudioContext가 없으므로 <audio> 요소로 mp3를 재생한다.
+   버튼 클릭 효과음(Web Audio 합성) + 샴페인 골드 플래시
+   · 외부 오디오 파일 없이 AudioContext로 짧고 은은한 '팅' 소리를 합성한다.
+   · 첫 사용자 터치/클릭에서 AudioContext를 만들고 resume한다(모바일 자동재생 정책 대응).
    · 음향 설정은 localStorage 'adway.setting.sound' ("on" | "off", 기본 on).
    · 플래시: 눌린 요소의 사각형 안에서만 빛줄기·광채·리플이 0.25~0.35초 지나간다.
    ============================================================ */
@@ -2020,26 +2030,81 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   }
   function saveSoundPref(v){ try { localStorage.setItem(SOUND_KEY, v); } catch (e) {} }
 
-  /* 빠르게 연달아 눌러도 겹쳐 울리도록 작은 풀을 돌려 쓴다 */
-  var CLICK_VOL = 0.6;
-  var pool = [], idx = 0;
-  function playClick(){
-    if (soundPref() !== "on") return;
-    if (!pool.length){
-      for (var i = 0; i < 3; i++){
-        var a = new Audio("audio/click.mp3");
-        a.preload = "auto";
-        a.volume = CLICK_VOL;
-        a.setAttribute("playsinline", "");
-        pool.push(a);
-      }
+  /* ---------- Web Audio 합성 클릭음 ----------
+     은은한 유리 '팅'(높은 사인) + 한 옥타브 아래 몸통(트라이앵글) + 아주 짧은 '틱'(밴드패스 노이즈). */
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var actx = null;
+  var CLICK_MASTER = 0.42;
+
+  function ensureAudio(){
+    if (!AC) return null;
+    if (!actx){
+      try { actx = new AC(); } catch (e) { actx = null; return null; }
     }
-    var el = pool[idx % pool.length];
-    idx++;
-    try { el.currentTime = 0; } catch (e) {}
+    if (actx.state === "suspended" && actx.resume){
+      try { var pr = actx.resume(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+    }
+    return actx;
+  }
+
+  function playClick(freq, force){
+    if (!force && soundPref() !== "on") return;
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === "suspended"){
+      /* 재개되면 그때 한 번 울린다 */
+      try {
+        var rp = ctx.resume();
+        if (rp && rp.then) rp.then(function(){ if (actx && actx.state === "running") playClick(freq, force); }).catch(function(){});
+      } catch (e) {}
+      return;
+    }
     try {
-      var p = el.play();
-      if (p && typeof p.catch === "function") p.catch(function(){});
+      var t = ctx.currentTime;
+      var f = freq || 1240;
+      var out = ctx.createGain();
+      out.gain.value = CLICK_MASTER;
+      out.connect(ctx.destination);
+
+      /* 1) 높은 사인 — 유리처럼 맑은 '팅' */
+      var o1 = ctx.createOscillator();
+      o1.type = "sine";
+      o1.frequency.setValueAtTime(f, t);
+      var g1 = ctx.createGain();
+      g1.gain.setValueAtTime(0.0001, t);
+      g1.gain.exponentialRampToValueAtTime(0.22, t + 0.008);
+      g1.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o1.connect(g1); g1.connect(out);
+      o1.start(t); o1.stop(t + 0.2);
+
+      /* 2) 한 옥타브 아래 트라이앵글 — 부드러운 몸통 */
+      var o2 = ctx.createOscillator();
+      o2.type = "triangle";
+      o2.frequency.setValueAtTime(f * 0.5, t);
+      var g2 = ctx.createGain();
+      g2.gain.setValueAtTime(0.0001, t);
+      g2.gain.exponentialRampToValueAtTime(0.085, t + 0.012);
+      g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o2.connect(g2); g2.connect(out);
+      o2.start(t); o2.stop(t + 0.24);
+
+      /* 3) 아주 짧은 '틱' — 밴드패스 노이즈 */
+      var dur = 0.03;
+      var bufLen = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      var buf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+      var data = buf.getChannelData(0);
+      for (var i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+      var src = ctx.createBufferSource();
+      src.buffer = buf;
+      var bp = ctx.createBiquadFilter();
+      bp.type = "bandpass";
+      bp.frequency.value = Math.min(6000, f * 2.4);
+      bp.Q.value = 1.2;
+      var g3 = ctx.createGain();
+      g3.gain.setValueAtTime(0.18, t);
+      g3.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      src.connect(bp); bp.connect(g3); g3.connect(out);
+      src.start(t);
     } catch (e) {}
   }
 
@@ -2048,14 +2113,14 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     var on = soundPref() === "on";
     toggleBtn.classList.toggle("is-off", !on);
     toggleBtn.setAttribute("aria-pressed", on ? "true" : "false");
-    toggleBtn.setAttribute("aria-label", on ? "효과음 켜짐 — 효과음 끄기" : "효과음 꺼짐 — 효과음 켜기");
+    toggleBtn.setAttribute("aria-label", on ? "버튼 소리 켜짐 — 소리 끄기" : "버튼 소리 꺼짐 — 소리 켜기");
   }
   if (toggleBtn){
     toggleBtn.addEventListener("click", function(){
       var next = soundPref() === "on" ? "off" : "on";
       saveSoundPref(next);
       renderToggle();
-      if (next === "on") playClick();
+      playClick(next === "on" ? 1320 : 660, true);
     });
   }
   renderToggle();
@@ -2092,6 +2157,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (!target || !target.closest) return;
     var el = target.closest(FX_SEL);
     if (!el) return;
+    ensureAudio();          /* 첫 터치에서 AudioContext 깨우기 */
     spawnFlash(el, x, y);
   }
   if (window.PointerEvent){
@@ -2109,7 +2175,10 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (!el) return;
     if (e.detail === 0) spawnFlash(el, null, null);
     if (t.closest("#soundToggle")) return;
-    playClick();
+    var tone = 1240;
+    if (el.closest(".filter-btn")) tone = 880;       /* 카테고리 탭: 조금 낮게 */
+    else if (el.closest(".g-card")) tone = 1080;     /* 포트폴리오 카드 */
+    playClick(tone);
   }, true);
 })();
 </script>
