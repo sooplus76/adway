@@ -598,19 +598,21 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 .rate-badge{display:inline-flex;align-items:center;min-height:28px;padding:4px 10px;border:1px solid rgba(214,179,106,.45);border-radius:1px;
   font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--gold);white-space:nowrap}
 .rate-disclaimer{margin:0 0 16px;font-size:13.5px;line-height:1.65;color:var(--gold-2);letter-spacing:.005em}
-.rate-scroll{overflow-x:auto;border:1px solid var(--hair);background:#11141A;-webkit-overflow-scrolling:touch}
+.rate-scroll{overflow-x:auto;border:2px solid #B8974A;background:#11141A;-webkit-overflow-scrolling:touch;box-shadow:0 0 0 1px rgba(0,0,0,.55)}
 .rate-table{width:100%;min-width:740px;border-collapse:collapse;font-size:14.5px}
 .rate-table th,.rate-table td{padding:15px 14px;text-align:center;vertical-align:middle;line-height:1.45}
-.rate-table thead th{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);background:#0D1015;border-bottom:1px solid var(--hair);white-space:nowrap}
+.rate-table thead th{font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--muted);background:#0D1015;border-bottom:1px solid rgba(214,179,106,.45);white-space:nowrap}
+.rate-table thead th + th{border-left:1px solid rgba(255,255,255,.10)}
 .rate-table thead th:first-child,.rate-table tbody th{text-align:left}
-.rate-table tbody tr + tr th,.rate-table tbody tr + tr td{border-top:1px solid var(--hair)}
+.rate-table tbody tr + tr th,.rate-table tbody tr + tr td{border-top:1px solid rgba(255,255,255,.16)}
+.rate-table tbody td + td{border-left:1px solid rgba(255,255,255,.10)}
 .rate-table .rt-ton{font-size:16px;font-weight:600;color:var(--ivory);white-space:nowrap;letter-spacing:-.01em}
 .rate-table .rt-ton small{display:inline-block;margin-left:7px;padding:2px 6px;border:1px solid rgba(255,255,255,.16);border-radius:1px;
   font-size:10.5px;font-weight:600;letter-spacing:.04em;color:var(--muted);vertical-align:middle}
 .rate-table .rt-ton small.rt-own{border-color:rgba(214,179,106,.6);background:rgba(214,179,106,.14);color:var(--gold-2)}
 .rate-table .rt-height{color:var(--muted);font-size:13px;white-space:nowrap}
 .rate-table td.num{font-family:"Bodoni Moda", "Pretendard", serif;font-size:16.5px;color:var(--ivory);white-space:nowrap;letter-spacing:.01em}
-.rate-table tr.is-main{background:rgba(214,179,106,.085)}
+.rate-table tr.is-main{background:rgba(214,179,106,.1)}
 .rate-table tr.is-main th[scope="row"]{box-shadow:inset 3px 0 0 var(--gold)}
 .rate-table tr.is-main .rt-ton{color:var(--gold-2)}
 .rate-table tr.is-main td.num{color:var(--gold-2);font-weight:600}
@@ -634,18 +636,19 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   .sky-gallery{grid-template-columns:1fr;gap:12px}
   .sky-cta-btns{width:100%}
   .sky-cta-btns .btn{flex:1 1 100%}
-  .rate-scroll{overflow:visible;border:0;background:transparent}
+  .rate-scroll{overflow:visible;border:0;background:transparent;box-shadow:none}
   .rate-table{min-width:0;display:block;font-size:14px}
   .rate-table thead{display:none}
   .rate-table tbody{display:grid;gap:10px}
-  .rate-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border:1px solid var(--hair);background:#11141A;padding:14px 14px 2px}
+  .rate-table tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border:2px solid rgba(214,179,106,.5);background:#11141A;padding:14px 14px 2px}
   .rate-table tbody tr + tr th,.rate-table tbody tr + tr td{border-top:0}
+  .rate-table tbody td + td{border-left:0}
   .rate-table tbody th,.rate-table tbody td{padding:0;text-align:left}
-  .rate-table tbody th[scope="row"]{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--hair)}
+  .rate-table tbody th[scope="row"]{grid-column:1 / -1;display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid rgba(214,179,106,.32)}
   .rate-table .rt-height{grid-column:1 / -1;margin:0 0 10px;text-align:left}
   .rate-table td.num{display:flex;flex-direction:column;gap:2px;padding:0 0 12px;font-size:16px;white-space:normal}
   .rate-table td.num::before{content:attr(data-label);font-family:Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;font-size:11px;font-weight:600;letter-spacing:.04em;color:var(--muted)}
-  .rate-table tr.is-main{border-left:3px solid var(--gold);padding-left:11px}
+  .rate-table tr.is-main{border-color:#B8974A;border-left:3px solid var(--gold);padding-left:11px}
   .rate-table tr.is-main th[scope="row"]{box-shadow:none}
 }
 </style>
