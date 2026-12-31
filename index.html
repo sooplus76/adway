@@ -326,9 +326,8 @@ header.site.scrolled{
 }
 
 /* ---------- 포트폴리오 ---------- */
-.filter-row{display:flex;gap:2px;margin:0 0 26px;min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+.filter-row{display:flex;flex-wrap:wrap;gap:2px 2px;margin:0 0 14px;min-width:0;
   border-bottom:1px solid var(--hair);scroll-margin-top:calc(var(--nav-h) + 16px)}
-.filter-row::-webkit-scrollbar{display:none}
 .filter-btn{position:relative;flex:none;min-height:48px;padding:10px 18px 14px;background:none;border:0;cursor:pointer;
   color:var(--muted);font-size:15px;font-weight:500;letter-spacing:.02em;white-space:nowrap;transition:color .25s}
 .filter-btn:first-child{padding-left:2px}
@@ -356,6 +355,18 @@ header.site.scrolled{
 .g-caption{position:absolute;left:0;right:0;bottom:0;display:block;padding:46px 16px 13px;pointer-events:none;
   background:linear-gradient(180deg, rgba(8,9,12,0) 0%, rgba(8,9,12,.68) 52%, rgba(8,9,12,.95) 100%)}
 .g-cat{display:block;font-size:10.5px;font-weight:600;letter-spacing:.18em;color:var(--gold);margin-bottom:5px;text-transform:uppercase}
+.g-badge{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;min-height:24px;padding:4px 9px 5px;
+  background:rgba(8,9,12,.74);border:1px solid rgba(214,179,106,.55);border-radius:1px;
+  font-size:10.5px;font-weight:600;letter-spacing:.12em;color:var(--gold-2);line-height:1;white-space:nowrap;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.g-body{display:block;padding:14px 16px 16px;border-top:1px solid rgba(255,255,255,.06)}
+.g-body .g-title{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ivory);line-height:1.42}
+.g-desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;margin-top:6px;font-size:13px;color:#AEB2BC;line-height:1.65}
+.g-card:hover .g-desc,.g-card:focus-visible .g-desc{color:#D3D6DE}
+.filter-note{margin:0 0 22px;color:var(--muted);font-size:14.5px;line-height:1.7;word-break:keep-all}
+.filter-note b{color:var(--gold-2);font-weight:600;margin-right:7px}
+.g-empty a{color:var(--gold-2);text-decoration:underline;text-underline-offset:3px}
+.g-empty a:hover{color:var(--ivory)}
 .g-title{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em;color:var(--ivory);line-height:1.35}
 .g-sub{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12.5px;color:#AEB2BC;line-height:1.5}
 .g-mark{position:absolute;top:10px;right:10px;width:30px;height:30px;display:grid;place-items:center;color:var(--gold-2);
@@ -369,6 +380,11 @@ header.site.scrolled{
   .g-card.wide{grid-column:auto}
   .g-card.wide .g-thumb{aspect-ratio:4 / 3}
   .g-mark{display:none}
+  .filter-btn{min-height:44px;padding:8px 11px 11px;font-size:14px}
+  .filter-btn::after{left:11px;right:11px}
+  .filter-btn:first-child::after{left:2px}
+  .filter-btn .count{font-size:12px;margin-left:4px}
+  .g-desc{-webkit-line-clamp:2}
 }
 @media (hover:none){ .g-mark{display:none} }
 
@@ -885,7 +901,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     <div class="sec-head reveal">
       <p class="sec-kicker"><span class="sec-idx">02</span><span class="sec-rule" aria-hidden="true"></span><span class="sec-label">PORTFOLIO <i>·</i> 시공 포트폴리오</span></p>
       <h2>직접 시공한 현장을<br>사진으로 보세요</h2>
-      <p>사진을 누르면 크게 볼 수 있습니다. 간판·전광판·스탠드 카테고리 버튼으로 골라 보셔도 좋아요.</p>
+      <p>사진을 누르면 크게 볼 수 있습니다. 채널 간판·플렉스 간판·지주 간판·보수·철거·전광판 카테고리 버튼으로 골라 보세요.</p>
       <a class="btn btn-line blog-btn" href="https://mystory8019.tistory.com" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="M7 9h10M7 13h7"/></svg>
         시공사례 블로그 더 보기
@@ -895,673 +911,682 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 
     <div class="filter-row" role="group" aria-label="포트폴리오 카테고리">
       <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">전체 <span class="count">55</span></button>
-      <button class="filter-btn" type="button" data-filter="sign" aria-pressed="false">간판 <span class="count">38</span></button>
+      <button class="filter-btn" type="button" data-filter="channel" aria-pressed="false">채널 간판 <span class="count">14</span></button>
+      <button class="filter-btn" type="button" data-filter="flex" aria-pressed="false">플렉스 간판 <span class="count">8</span></button>
+      <button class="filter-btn" type="button" data-filter="pole" aria-pressed="false">지주 간판 <span class="count">2</span></button>
+      <button class="filter-btn" type="button" data-filter="repair" aria-pressed="false">보수 <span class="count">1</span></button>
+      <button class="filter-btn" type="button" data-filter="removal" aria-pressed="false">철거 <span class="count">0</span></button>
       <button class="filter-btn" type="button" data-filter="led" aria-pressed="false">전광판 <span class="count">10</span></button>
       <button class="filter-btn" type="button" data-filter="stand" aria-pressed="false">스탠드 <span class="count">7</span></button>
+      <button class="filter-btn" type="button" data-filter="etc" aria-pressed="false">기타·사인 <span class="count">13</span></button>
     </div>
+    <p class="filter-note" id="gNote" aria-live="polite"></p>
 
     <div class="gallery" id="gallery">
-      <!-- 루프스테이 종로점 (2026-12-29) -->
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판" data-desc="종로구 종로41길 16 루프스테이(LOOP STAY) 건물 전경입니다. 모서리 면을 따라 &#x27;LOOP STAY 2F&#x27; 세로 돌출간판을 시공하고, 자체 2.5톤 스카이차로 고소 작업까지 진행한 현장입니다." data-img="img/sign-loop-stay-building.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-building.jpg" alt="루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판</span>
-            <span class="g-sub">건물 모서리 2F 세로 돌출간판 시공</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판" data-desc="1층 입구 위에 검정 바탕에 흰색 &#x27;LOOP STAY&#x27; 전면 간판을 시공하고, 벽면에는 주소판(종로41길 16 / 146-1)을 함께 달았습니다." data-img="img/sign-loop-stay-entrance.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-entrance.jpg" alt="루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판</span>
-            <span class="g-sub">1층 입구 전면 간판 + 주소판</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 건물 정면·측면 전체 간판" data-desc="루프스테이 종로점 건물의 1층 전면 간판과 2층 세로 돌출간판을 함께 바라본 정면·측면 전경입니다." data-img="img/sign-loop-stay-wide.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-wide.jpg" alt="루프스테이 종로점 · 건물 정면·측면 전체 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 건물 정면·측면 전체 간판</span>
-            <span class="g-sub">1층 전면 간판 + 2F 돌출간판 전체 뷰</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 1층 전면 간판 사다리 시공" data-desc="1층 입구 &#x27;LOOP STAY&#x27; 전면 간판을 사다리 작업대로 달아내는 현장입니다. 작업자 두 명이 간판 위치를 잡고 고정했습니다." data-img="img/sign-loop-stay-install.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-install.jpg" alt="루프스테이 종로점 · 1층 전면 간판 사다리 시공" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 1층 전면 간판 사다리 시공</span>
-            <span class="g-sub">사다리 작업대로 전면 간판 설치 중</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판" data-desc="객실 201호 도어에 루프스테이 로고 시트를 시공하고, 옆 벽면에 201 호실 안내판을 설치했습니다." data-img="img/sign-loop-stay-room-201.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-room-201.jpg" alt="루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판</span>
-            <span class="g-sub">201호 문 시트 + 호실 안내판</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · STAFF ONLY 입체 문자" data-desc="계단실 문에 골드 &#x27;STAFF ONLY&#x27; 입체 문자를 시공했습니다. 작은 글자도 또렷하게 읽히도록 한 글자씩 정렬해 붙였습니다." data-img="img/sign-loop-stay-staff-only.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-staff-only.jpg" alt="루프스테이 종로점 · STAFF ONLY 입체 문자" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · STAFF ONLY 입체 문자</span>
-            <span class="g-sub">STAFF ONLY 입체 문자 시공</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 욕실 미끄럼 주의 표찰" data-desc="욕실 타일 벽면에 &#x27;미끄럼 주의 CAUTION SLIPPERY&#x27; 표찰을 설치했습니다. 아이콘과 영문을 함께 넣어 누구나 한눈에 알아볼 수 있습니다." data-img="img/sign-loop-stay-caution.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-caution.jpg" alt="루프스테이 종로점 · 욕실 미끄럼 주의 표찰" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 욕실 미끄럼 주의 표찰</span>
-            <span class="g-sub">욕실 미끄럼 주의 표찰</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="루프스테이 종로점 · 객실 와이파이 안내 스티커" data-desc="객실에 설치한 와이파이 안내 스티커입니다. &#x27;ID LOOP 201 / PW FREE&#x27; 문구와 함께 금연 아이콘을 넣었습니다." data-img="img/sign-loop-stay-wifi.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-loop-stay-wifi.jpg" alt="루프스테이 종로점 · 객실 와이파이 안내 스티커" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">루프스테이 종로점 · 객실 와이파이 안내 스티커</span>
-            <span class="g-sub">와이파이·금연 안내 스티커</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <!-- 간판 -->
-      <button class="g-card wide" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" data-desc="의정부 고릴라캠핑 매장 건물의 3층 상단과 1~2층 정·측면까지 노란색 &#x27;고릴라 캠핑&#x27; 간판을 모두 시공한 완성 전경입니다." data-img="img/sign-gorilla-camping-complete.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-complete.jpg" alt="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료</span>
-            <span class="g-sub">3층 상단 + 1~2층 정·측면 간판 완성</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" data-desc="기존 간판 자리에 새 간판을 달기 위해 스카이차를 건물 앞에 세우고 붐대를 상단까지 올린 모습입니다." data-img="img/sign-gorilla-camping-skylift.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-skylift.jpg" alt="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 스카이차 고소 작업 준비</span>
-            <span class="g-sub">스카이차로 상단 고소 작업 준비</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" data-desc="스카이차로 건물 상단까지 올라가 &#x27;의정부 고릴라 캠핑 고캠 1호점&#x27; 노란색 간판을 설치하는 작업입니다." data-img="img/sign-gorilla-camping-install.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-install.jpg" alt="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치</span>
-            <span class="g-sub">스카이차로 고캠 1호점 간판 설치</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 상단 간판 작업 측면" data-desc="건물 측면에서 바라본 상단 간판 작업 모습입니다. 스카이차 작업대에서 고캠 1호점 간판을 설치하고 있습니다." data-img="img/sign-gorilla-camping-side.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-side.jpg" alt="고릴라캠핑 의정부점 · 상단 간판 작업 측면" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 상단 간판 작업 측면</span>
-            <span class="g-sub">건물 측면에서 본 상단 간판 작업</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" data-desc="1층 매장 전면에 어닝과 간판을 시공하기 위해 스카이차 작업대를 올리고 작업하는 현장입니다." data-img="img/sign-gorilla-camping-awning.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-awning.jpg" alt="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업</span>
-            <span class="g-sub">1층 매장 전면 어닝·간판 고소 작업</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" data-desc="1층 매장 입구 위에 어닝을 설치하고 전면 유리와 함께 마감을 마친 모습입니다." data-img="img/sign-gorilla-camping-entrance.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-gorilla-camping-entrance.jpg" alt="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료</span>
-            <span class="g-sub">1층 입구 어닝 설치 완료</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="수학싸부 미사학원 · 외부 LED 채널 간판" data-desc="학원 건물 외벽에 브랜드 로고와 상호를 LED 채널 간판으로 시공한 야간 모습입니다." data-img="img/sign-misa-academy-out.jpg">
+      <!-- 채널 간판 (14) -->
+      <button class="g-card" type="button" data-cat="channel" data-title="수학싸부 미사학원 · 외부 LED 채널 간판" data-desc="학원 건물 외벽에 브랜드 로고와 &#x27;수학싸부 미사학원&#x27;, 전화번호를 LED 채널 간판으로 제작·설치한 야간 모습입니다. 글자 안에 LED를 넣어 밤에도 상호가 선명하게 보입니다." data-img="img/sign-misa-academy-out.jpg">
         <span class="g-thumb">
           <img src="img/sign-misa-academy-out.jpg" alt="수학싸부 미사학원 · 외부 LED 채널 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">수학싸부 미사학원 · 외부 LED 채널 간판</span>
-            <span class="g-sub">건물 외벽에 브랜드 LED 채널 간판 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">수학싸부 미사학원 · 외부 LED 채널 간판</span>
+          <span class="g-desc">학원 건물 외벽에 브랜드 로고와 &#x27;수학싸부 미사학원&#x27;, 전화번호를 LED 채널 간판으로 제작·설치한 야간 모습입니다. 글자 안에 LED를 넣어 밤에도 상호가 선명하게 보입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="수학싸부 미사학원 · 실내 LED 채널 간판" data-desc="학원 입구 안쪽에 설치한 &#x27;수학싸부 미사학원&#x27; LED 채널 간판입니다. 사다리 작업대 앞에서 점등한 모습 그대로입니다." data-img="img/sign-misa-academy-in.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="수학싸부 미사학원 · 실내 LED 채널 간판" data-desc="학원 입구 안쪽에 &#x27;수학싸부 미사학원&#x27; LED 채널 간판을 설치한 사례입니다. 사다리 작업대 앞에서 점등 상태를 확인했습니다." data-img="img/sign-misa-academy-in.jpg">
         <span class="g-thumb">
           <img src="img/sign-misa-academy-in.jpg" alt="수학싸부 미사학원 · 실내 LED 채널 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">수학싸부 미사학원 · 실내 LED 채널 간판</span>
-            <span class="g-sub">학원 입구 안쪽 LED 채널 간판</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">수학싸부 미사학원 · 실내 LED 채널 간판</span>
+          <span class="g-desc">학원 입구 안쪽에 &#x27;수학싸부 미사학원&#x27; LED 채널 간판을 설치한 사례입니다. 사다리 작업대 앞에서 점등 상태를 확인했습니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="dears HAIR &amp; LIFE · 후광 채널 간판" data-desc="화이트 타일 벽면에 후광(할로) 조명을 넣어 &#x27;dears HAIR &amp; LIFE&#x27; 입체 글자를 시공했습니다." data-img="img/sign-dears-hair.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="dears HAIR &amp; LIFE · 후광 채널 간판" data-desc="화이트 타일 벽면에 후광(할로) 조명을 넣은 &#x27;dears HAIR &amp; LIFE&#x27; 입체 채널 글자를 시공했습니다. 글자 뒤로 빛이 퍼져 벽면이 은은하게 밝아집니다." data-img="img/sign-dears-hair.jpg">
         <span class="g-thumb">
-          <img src="img/sign-dears-hair.jpg" alt="dears HAIR &amp; LIFE · 후광 채널 간판" loading="lazy" decoding="async" style="object-position:center 45%">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">dears HAIR &amp; LIFE · 후광 채널 간판</span>
-            <span class="g-sub">화이트 타일 벽면 후광 채널 간판</span>
-          </span>
+          <img src="img/sign-dears-hair.jpg" alt="dears HAIR &amp; LIFE · 후광 채널 간판" loading="lazy" decoding="async">
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">dears HAIR &amp; LIFE · 후광 채널 간판</span>
+          <span class="g-desc">화이트 타일 벽면에 후광(할로) 조명을 넣은 &#x27;dears HAIR &amp; LIFE&#x27; 입체 채널 글자를 시공했습니다. 글자 뒤로 빛이 퍼져 벽면이 은은하게 밝아집니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="RAMOND HAIR · NAIL HANI · 골드 스텐 간판" data-desc="상가 2층에 &#x27;NAIL HANI&#x27; LED 채널 글자와 &#x27;RAMOND HAIR&#x27; 골드 스테인리스 판넬 간판을 함께 시공했습니다." data-img="img/sign-ramond-hair.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="RAMOND HAIR · NAIL HANI · 골드 스텐 간판" data-desc="상가 2층에 &#x27;NAIL HANI&#x27; LED 채널 글자와 &#x27;RAMOND HAIR&#x27; 골드 스테인리스 판넬 간판을 함께 시공했습니다. 야간 점등 시 NAIL HANI 글자가 밝게 빛납니다." data-img="img/sign-ramond-hair.jpg">
         <span class="g-thumb">
           <img src="img/sign-ramond-hair.jpg" alt="RAMOND HAIR · NAIL HANI · 골드 스텐 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">RAMOND HAIR · NAIL HANI · 골드 스텐 간판</span>
-            <span class="g-sub">골드 스텐 판넬 + LED 채널 간판</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">RAMOND HAIR · NAIL HANI · 골드 스텐 간판</span>
+          <span class="g-desc">상가 2층에 &#x27;NAIL HANI&#x27; LED 채널 글자와 &#x27;RAMOND HAIR&#x27; 골드 스테인리스 판넬 간판을 함께 시공했습니다. 야간 점등 시 NAIL HANI 글자가 밝게 빛납니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="달달하:ZOO 카페 · 채널 간판 + 스카이차 시공" data-desc="카페 외벽에 기린 캐릭터를 넣은 &#x27;달달하:ZOO&#x27; 채널 간판을 달고, 자체 스카이차로 매표소 앞 고소 작업까지 진행한 현장입니다." data-img="img/sign-daldal-zoo.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="달달하:ZOO 카페 · 채널 간판 + 스카이차 시공" data-desc="카페 외벽에 기린 캐릭터를 넣은 &#x27;달달하:ZOO&#x27; 채널 간판을 달고, 자체 스카이차로 매표소 앞 고소 작업까지 진행한 현장입니다." data-img="img/sign-daldal-zoo.jpg">
         <span class="g-thumb">
           <img src="img/sign-daldal-zoo.jpg" alt="달달하:ZOO 카페 · 채널 간판 + 스카이차 시공" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">달달하:ZOO 카페 · 채널 간판 + 스카이차 시공</span>
-            <span class="g-sub">기린 캐릭터 채널 간판, 스카이차 고소 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">달달하:ZOO 카페 · 채널 간판 + 스카이차 시공</span>
+          <span class="g-desc">카페 외벽에 기린 캐릭터를 넣은 &#x27;달달하:ZOO&#x27; 채널 간판을 달고, 자체 스카이차로 매표소 앞 고소 작업까지 진행한 현장입니다.</span>
         </span>
       </button>
 
-      <button class="g-card wide" type="button" data-cat="sign" data-title="METAVERSE POOLVILLA · 풀빌라 외벽 사인" data-desc="산자락 풀빌라 단지 전경입니다. 세 동의 외벽에 &#x27;METAVERSE POOLVILLA&#x27; 대형 채널 간판을 올렸습니다." data-img="img/sign-poolvilla-wide.jpg">
+      <button class="g-card wide" type="button" data-cat="channel" data-title="METAVERSE POOLVILLA · 풀빌라 외벽 사인" data-desc="산자락 풀빌라 단지 전경입니다. 세 동의 외벽에 &#x27;METAVERSE POOLVILLA&#x27; 대형 채널 간판을 올렸습니다." data-img="img/sign-poolvilla-wide.jpg">
         <span class="g-thumb">
           <img src="img/sign-poolvilla-wide.jpg" alt="METAVERSE POOLVILLA · 풀빌라 외벽 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">METAVERSE POOLVILLA · 풀빌라 외벽 사인</span>
-            <span class="g-sub">풀빌라 3개 동 외벽 사인 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">METAVERSE POOLVILLA · 풀빌라 외벽 사인</span>
+          <span class="g-desc">산자락 풀빌라 단지 전경입니다. 세 동의 외벽에 &#x27;METAVERSE POOLVILLA&#x27; 대형 채널 간판을 올렸습니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="METAVERSE POOLVILLA · 입구 지주 사인" data-desc="풀빌라 입구에 세운 &#x27;메타버스 풀빌라&#x27; 양면 지주 사인입니다. 현장에서 스카이차와 함께 설치하고 마무리했습니다." data-img="img/sign-poolvilla-pylon.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-poolvilla-pylon.jpg" alt="METAVERSE POOLVILLA · 입구 지주 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">METAVERSE POOLVILLA · 입구 지주 사인</span>
-            <span class="g-sub">입구 양면 지주 사인 설치</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="Share Pilates · 블랙 스카시·간접조명 사인" data-desc="필라테스 스튜디오 벽면에 &#x27;Share Pilates&#x27; 블랙 스카시 글자를 시공했습니다. 위쪽 라인 조명이 글자를 비춥니다." data-img="img/sign-share-pilates.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-share-pilates.jpg" alt="Share Pilates · 블랙 스카시·간접조명 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">Share Pilates · 블랙 스카시·간접조명 사인</span>
-            <span class="g-sub">블랙 스카시 글자 + 간접조명</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="짱핏 · LED 네온사인" data-desc="플라워 월 위에 백·옐로우 LED 네온사인으로 &#x27;짱핏 by ZZANG.T&#x27; 로고를 제작·설치했습니다." data-img="img/sign-zzangfit-neon.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-zzangfit-neon.jpg" alt="짱핏 · LED 네온사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">짱핏 · LED 네온사인</span>
-            <span class="g-sub">LED 네온사인 로고 제작·설치</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="브라보 청평 · 곡면 스텐 명판" data-desc="곡면 스테인리스 원판에 &#x27;브라보&#x27; 로고를 컬러 에칭하고, 영문 &#x27;BRAVO CHUNG PYEONG CRAFT BEER ACADEMY&#x27;를 새긴 명판입니다." data-img="img/sign-bravo-plaque.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-bravo-plaque.jpg" alt="브라보 청평 · 곡면 스텐 명판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">브라보 청평 · 곡면 스텐 명판</span>
-            <span class="g-sub">곡면 스텐 컬러 에칭 명판</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="당곡중학교 · 황동 현판" data-desc="화강암 바위 위에 세운 남색 바탕에 황동 입체 글자 &#x27;당곡중학교&#x27; 현판입니다." data-img="img/sign-danggok-plaque.jpg">
-        <span class="g-thumb">
-          <img src="img/sign-danggok-plaque.jpg" alt="당곡중학교 · 황동 현판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">당곡중학교 · 황동 현판</span>
-            <span class="g-sub">남색 바탕 + 황동 입체 글자 현판</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="CU 편의점 · 코너 간판 스카이차 시공" data-desc="건물 코너에 자리한 CU 편의점입니다. 두 면을 따라 &#x27;Nice to CU&#x27; LED 채널 간판을 시공하고, 스카이차로 고소 작업을 진행한 야간 현장입니다." data-img="img/sign-cu-corner-sky.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="CU 편의점 · 코너 간판 스카이차 시공" data-desc="건물 코너 두 면을 따라 &#x27;Nice to CU&#x27; LED 채널 간판과 연두색 LED 바를 시공하고, 스카이차로 고소 작업을 진행한 야간 현장입니다." data-img="img/sign-cu-corner-sky.jpg">
         <span class="g-thumb">
           <img src="img/sign-cu-corner-sky.jpg" alt="CU 편의점 · 코너 간판 스카이차 시공" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">CU 편의점 · 코너 간판 스카이차 시공</span>
-            <span class="g-sub">코너형 CU LED 간판, 야간 스카이차 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">CU 편의점 · 코너 간판 스카이차 시공</span>
+          <span class="g-desc">건물 코너 두 면을 따라 &#x27;Nice to CU&#x27; LED 채널 간판과 연두색 LED 바를 시공하고, 스카이차로 고소 작업을 진행한 야간 현장입니다.</span>
         </span>
       </button>
 
-      <button class="g-card wide" type="button" data-cat="sign" data-title="CU 여주풍요대로점 · 간판 완성" data-desc="코너형 매장인 CU 여주풍요대로점. 건물 두 면을 따라 브랜드 간판과 외벽 마감을 시공한 완성 전경입니다." data-img="img/cu-complete.jpg">
-        <span class="g-thumb">
-          <img src="img/cu-complete.jpg" alt="CU 여주풍요대로점 간판 완성 전경" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">CU 여주풍요대로점 · 간판 완성</span>
-            <span class="g-sub">코너형 매장 외벽을 따라 브랜드 간판을 시공한 완성 전경</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="CU 여주풍요대로점 · 지주 간판 양중" data-desc="높은 지주 위로 CU 간판을 올리는 고소 작업. 현장에서 장비로 직접 양중했습니다." data-img="img/cu-pole-lift.jpg">
-        <span class="g-thumb">
-          <img src="img/cu-pole-lift.jpg" alt="CU 여주풍요대로점 지주 간판 양중 현장" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">CU 여주풍요대로점 · 지주 간판 양중</span>
-            <span class="g-sub">높은 지주 위로 간판을 올리는 고소 작업</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card wide" type="button" data-cat="sign" data-title="디테라스 · 야간 LED 점등" data-desc="건물 외벽 로고와 입체 글자 간판에 LED를 넣고, 야간 점등을 확인한 모습입니다." data-img="img/deterrace-night.jpg">
+      <button class="g-card wide" type="button" data-cat="channel" data-title="디테라스 · 야간 LED 점등" data-desc="건물 외벽 로고와 &#x27;디테라스&#x27; 입체 글자 간판에 LED를 넣고, 야간 점등을 확인한 모습입니다." data-img="img/deterrace-night.jpg">
         <span class="g-thumb">
           <img src="img/deterrace-night.jpg" alt="디테라스 야간 LED 간판 점등" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">디테라스 · 야간 LED 점등</span>
-            <span class="g-sub">외벽 로고와 입체 글자 간판을 LED로 밝힌 야간 모습</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">디테라스 · 야간 LED 점등</span>
+          <span class="g-desc">건물 외벽 로고와 &#x27;디테라스&#x27; 입체 글자 간판에 LED를 넣고, 야간 점등을 확인한 모습입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="디테라스 · 외벽 로고 간판" data-desc="건물 외벽에 로고와 '디테라스' 입체 글자를 올린 간판입니다." data-img="img/deterrace-logo.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="디테라스 · 외벽 로고 간판" data-desc="건물 외벽에 로고와 &#x27;디테라스&#x27; 입체 글자를 올린 채널 간판입니다." data-img="img/deterrace-logo.jpg">
         <span class="g-thumb">
           <img src="img/deterrace-logo.jpg" alt="디테라스 외벽 로고 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">디테라스 · 외벽 로고 간판</span>
-            <span class="g-sub">건물 외벽에 로고와 입체 글자를 올린 간판</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">디테라스 · 외벽 로고 간판</span>
+          <span class="g-desc">건물 외벽에 로고와 &#x27;디테라스&#x27; 입체 글자를 올린 채널 간판입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="디테라스 · 외벽 로프 고소작업" data-desc="외벽에 로프를 걸고 고소 작업으로 간판을 시공하는 현장입니다." data-img="img/deterrace-rope.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="디테라스 · 외벽 로프 고소작업" data-desc="외벽에 로프를 걸고 고소 작업으로 간판을 시공하는 현장입니다." data-img="img/deterrace-rope.jpg">
         <span class="g-thumb">
           <img src="img/deterrace-rope.jpg" alt="디테라스 외벽 로프 고소작업" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">디테라스 · 외벽 로프 고소작업</span>
-            <span class="g-sub">로프를 걸고 외벽 고소 작업으로 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">디테라스 · 외벽 로프 고소작업</span>
+          <span class="g-desc">외벽에 로프를 걸고 고소 작업으로 간판을 시공하는 현장입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="디테라스 · 채널 간판 근접" data-desc="입체 채널 글자의 마감을 가까이에서 확인한 컷입니다." data-img="img/deterrace-close.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="디테라스 · 채널 간판 근접" data-desc="입체 채널 글자의 마감을 가까이에서 확인한 컷입니다." data-img="img/deterrace-close.jpg">
         <span class="g-thumb">
           <img src="img/deterrace-close.jpg" alt="디테라스 채널 간판 근접" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">디테라스 · 채널 간판 근접</span>
-            <span class="g-sub">입체 채널 글자 마감을 가까이에서 확인</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">디테라스 · 채널 간판 근접</span>
+          <span class="g-desc">입체 채널 글자의 마감을 가까이에서 확인한 컷입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="CU 여주풍요대로점 · 주간 전경" data-desc="하늘색 외벽과 보라·연두 간판이 또렷하게 보이는 주간 모습입니다." data-img="img/cu-day.jpg">
-        <span class="g-thumb">
-          <img src="img/cu-day.jpg" alt="CU 여주풍요대로점 주간 전경" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">CU 여주풍요대로점 · 주간 전경</span>
-            <span class="g-sub">하늘색 외벽과 보라·연두 간판이 또렷한 주간 모습</span>
-          </span>
-          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-        </span>
-      </button>
-
-      <button class="g-card" type="button" data-cat="sign" data-title="착한정육점 · LED 채널 간판" data-desc="상가 전면에 LED 채널 간판을 시공했습니다." data-img="img/meat-sign.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="착한정육점 · LED 채널 간판" data-desc="상가 전면 검은 바탕 판넬에 소 로고와 금색 &#x27;착한정육점&#x27; LED 채널 글자를 시공했습니다. 점등하면 글자와 로고가 따뜻한 빛으로 밝아집니다." data-img="img/meat-sign.jpg">
         <span class="g-thumb">
           <img src="img/meat-sign.jpg" alt="착한정육점 LED 채널 간판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">착한정육점 · LED 채널 간판</span>
-            <span class="g-sub">상가 전면에 LED 채널 간판 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">착한정육점 · LED 채널 간판</span>
+          <span class="g-desc">상가 전면 검은 바탕 판넬에 소 로고와 금색 &#x27;착한정육점&#x27; LED 채널 글자를 시공했습니다. 점등하면 글자와 로고가 따뜻한 빛으로 밝아집니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="이스테이션 · 공장 외벽 사인" data-desc="공장 건물 외벽에 'ESTATION' 대형 사인을 시공한 현장입니다." data-img="img/estation-sign.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="이스테이션 · 공장 외벽 사인" data-desc="공장 건물 외벽에 &#x27;ESTATION&#x27; 대형 입체 문자 사인을 시공한 현장입니다. 짙은 외벽 패널 위에 금색 글자와 로고가 또렷하게 자리했습니다." data-img="img/estation-sign.jpg">
         <span class="g-thumb">
           <img src="img/estation-sign.jpg" alt="이스테이션 공장 외벽 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">이스테이션 · 공장 외벽 사인</span>
-            <span class="g-sub">공장 건물 외벽에 대형 사인 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">이스테이션 · 공장 외벽 사인</span>
+          <span class="g-desc">공장 건물 외벽에 &#x27;ESTATION&#x27; 대형 입체 문자 사인을 시공한 현장입니다. 짙은 외벽 패널 위에 금색 글자와 로고가 또렷하게 자리했습니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="피오니 아트 스튜디오 · 외벽 사인" data-desc="건물 외벽에 로고와 채널 간판을 올린 시공 사례입니다." data-img="img/peony-sign.jpg">
+      <button class="g-card" type="button" data-cat="channel" data-title="피오니 아트 스튜디오 · 외벽 사인" data-desc="건물 외벽에 로고와 채널 간판을 올린 시공 사례입니다. 사진에는 스카이차로 고소 작업을 진행하는 현장 모습이 담겼습니다." data-img="img/peony-sign.jpg">
         <span class="g-thumb">
           <img src="img/peony-sign.jpg" alt="피오니 아트 스튜디오 외벽 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">피오니 아트 스튜디오 · 외벽 사인</span>
-            <span class="g-sub">건물 외벽에 로고와 채널 간판 시공</span>
-          </span>
+          <span class="g-badge">채널 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">피오니 아트 스튜디오 · 외벽 사인</span>
+          <span class="g-desc">건물 외벽에 로고와 채널 간판을 올린 시공 사례입니다. 사진에는 스카이차로 고소 작업을 진행하는 현장 모습이 담겼습니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="MIHAOQ · 입체 판넬 사인" data-desc="타일 외벽에 입체 판넬 사인을 깔끔하게 마감했습니다." data-img="img/mihaq-panel.jpg">
+      <!-- 플렉스 간판 (8) -->
+      <button class="g-card wide" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" data-desc="의정부 고릴라캠핑 매장 건물의 3층 상단과 1~2층 정·측면까지 노란색 &#x27;고릴라 캠핑&#x27; 플렉스 간판을 모두 시공한 완성 전경입니다." data-img="img/sign-gorilla-camping-complete.jpg">
         <span class="g-thumb">
-          <img src="img/mihaq-panel.jpg" alt="MIHAOQ 입체 판넬 사인" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">MIHAOQ · 입체 판넬 사인</span>
-            <span class="g-sub">타일 외벽에 입체 판넬 사인을 깔끔하게 마감</span>
-          </span>
+          <img src="img/sign-gorilla-camping-complete.jpg" alt="고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 건물 전체 간판 시공 완료</span>
+          <span class="g-desc">의정부 고릴라캠핑 매장 건물의 3층 상단과 1~2층 정·측면까지 노란색 &#x27;고릴라 캠핑&#x27; 플렉스 간판을 모두 시공한 완성 전경입니다.</span>
         </span>
       </button>
 
-      <button class="g-card" type="button" data-cat="sign" data-title="간판 전기 배선 · 타이머·LED 컨버터" data-desc="방수 배전함 안에 타이머와 LED 컨버터(SMPS)를 정리해 넣은 배선입니다. 점등 시간을 자동으로 관리할 수 있습니다." data-img="img/power-box.jpg">
+      <button class="g-card" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" data-desc="기존 간판 자리에 새 플렉스 간판을 달기 위해 스카이차를 건물 앞에 세우고 붐대를 상단까지 올린 모습입니다." data-img="img/sign-gorilla-camping-skylift.jpg">
         <span class="g-thumb">
-          <img src="img/power-box.jpg" alt="간판 전기 배선 타이머와 LED 컨버터 방수 배전함" loading="lazy" decoding="async" style="object-position:center 45%">
-          <span class="g-caption">
-            <span class="g-cat">간판</span>
-            <span class="g-title">간판 전기 배선 · 타이머·컨버터</span>
-            <span class="g-sub">방수 배전함 안에 타이머와 LED 컨버터(SMPS) 정리</span>
-          </span>
+          <img src="img/sign-gorilla-camping-skylift.jpg" alt="고릴라캠핑 의정부점 · 스카이차 고소 작업 준비" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 스카이차 고소 작업 준비</span>
+          <span class="g-desc">기존 간판 자리에 새 플렉스 간판을 달기 위해 스카이차를 건물 앞에 세우고 붐대를 상단까지 올린 모습입니다.</span>
         </span>
       </button>
 
-      <!-- 전광판 -->
+      <button class="g-card" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" data-desc="스카이차로 건물 상단까지 올라가 &#x27;의정부 고릴라 캠핑 고캠 1호점&#x27; 노란색 플렉스 간판을 설치하는 작업입니다." data-img="img/sign-gorilla-camping-install.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-install.jpg" alt="고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 고캠 1호점 상단 간판 설치</span>
+          <span class="g-desc">스카이차로 건물 상단까지 올라가 &#x27;의정부 고릴라 캠핑 고캠 1호점&#x27; 노란색 플렉스 간판을 설치하는 작업입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 상단 간판 작업 측면" data-desc="건물 측면에서 바라본 상단 간판 작업 모습입니다. 스카이차 작업대에서 고캠 1호점 플렉스 간판을 설치하고 있습니다." data-img="img/sign-gorilla-camping-side.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-side.jpg" alt="고릴라캠핑 의정부점 · 상단 간판 작업 측면" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 상단 간판 작업 측면</span>
+          <span class="g-desc">건물 측면에서 바라본 상단 간판 작업 모습입니다. 스카이차 작업대에서 고캠 1호점 플렉스 간판을 설치하고 있습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" data-desc="1층 매장 전면에 어닝과 플렉스 간판을 시공하기 위해 스카이차 작업대를 올리고 작업하는 현장입니다." data-img="img/sign-gorilla-camping-awning.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-awning.jpg" alt="고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 1층 매장 앞 어닝·간판 작업</span>
+          <span class="g-desc">1층 매장 전면에 어닝과 플렉스 간판을 시공하기 위해 스카이차 작업대를 올리고 작업하는 현장입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="flex" data-title="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" data-desc="1층 매장 입구 위에 어닝을 설치하고 전면 유리와 함께 마감을 마친 모습입니다." data-img="img/sign-gorilla-camping-entrance.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-gorilla-camping-entrance.jpg" alt="고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">고릴라캠핑 의정부점 · 1층 입구 어닝 설치 완료</span>
+          <span class="g-desc">1층 매장 입구 위에 어닝을 설치하고 전면 유리와 함께 마감을 마친 모습입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card wide" type="button" data-cat="flex" data-title="CU 여주풍요대로점 · 간판 완성" data-desc="코너형 매장인 CU 여주풍요대로점. 건물 두 면을 따라 브랜드 플렉스 판넬과 &#x27;Nice to CU&#x27; 채널 로고, 연두색 LED 바를 시공한 완성 전경입니다." data-img="img/cu-complete.jpg">
+        <span class="g-thumb">
+          <img src="img/cu-complete.jpg" alt="CU 여주풍요대로점 간판 완성 전경" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">CU 여주풍요대로점 · 간판 완성</span>
+          <span class="g-desc">코너형 매장인 CU 여주풍요대로점. 건물 두 면을 따라 브랜드 플렉스 판넬과 &#x27;Nice to CU&#x27; 채널 로고, 연두색 LED 바를 시공한 완성 전경입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="flex" data-title="CU 여주풍요대로점 · 주간 전경" data-desc="하늘색 외벽과 보라·연두색 플렉스 간판이 또렷하게 보이는 CU 여주풍요대로점의 주간 모습입니다." data-img="img/cu-day.jpg">
+        <span class="g-thumb">
+          <img src="img/cu-day.jpg" alt="CU 여주풍요대로점 주간 전경" loading="lazy" decoding="async">
+          <span class="g-badge">플렉스 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">CU 여주풍요대로점 · 주간 전경</span>
+          <span class="g-desc">하늘색 외벽과 보라·연두색 플렉스 간판이 또렷하게 보이는 CU 여주풍요대로점의 주간 모습입니다.</span>
+        </span>
+      </button>
+
+      <!-- 지주 간판 (2) -->
+      <button class="g-card" type="button" data-cat="pole" data-title="METAVERSE POOLVILLA · 입구 지주 사인" data-desc="풀빌라 입구에 세운 &#x27;메타버스 풀빌라&#x27; 양면 지주 사인입니다. 현장에서 스카이차와 함께 설치하고 마무리했습니다." data-img="img/sign-poolvilla-pylon.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-poolvilla-pylon.jpg" alt="METAVERSE POOLVILLA · 입구 지주 사인" loading="lazy" decoding="async">
+          <span class="g-badge">지주 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">METAVERSE POOLVILLA · 입구 지주 사인</span>
+          <span class="g-desc">풀빌라 입구에 세운 &#x27;메타버스 풀빌라&#x27; 양면 지주 사인입니다. 현장에서 스카이차와 함께 설치하고 마무리했습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="pole" data-title="CU 여주풍요대로점 · 지주 간판 양중" data-desc="높은 지주 위로 CU 간판을 올리는 고소 작업입니다. 현장에서 장비로 직접 양중해 설치했습니다." data-img="img/cu-pole-lift.jpg">
+        <span class="g-thumb">
+          <img src="img/cu-pole-lift.jpg" alt="CU 여주풍요대로점 지주 간판 양중 현장" loading="lazy" decoding="async">
+          <span class="g-badge">지주 간판</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">CU 여주풍요대로점 · 지주 간판 양중</span>
+          <span class="g-desc">높은 지주 위로 CU 간판을 올리는 고소 작업입니다. 현장에서 장비로 직접 양중해 설치했습니다.</span>
+        </span>
+      </button>
+
+      <!-- 보수 (1) -->
+      <button class="g-card" type="button" data-cat="repair" data-title="간판 전기 배선 · 타이머·LED 컨버터" data-desc="방수 배전함 안에 타이머와 LED 컨버터(SMPS)를 정리해 넣은 간판 전기 배선 보수 현장입니다. 점등 시간을 자동으로 관리할 수 있게 정비했습니다." data-img="img/power-box.jpg">
+        <span class="g-thumb">
+          <img src="img/power-box.jpg" alt="간판 전기 배선 타이머와 LED 컨버터 방수 배전함" loading="lazy" decoding="async">
+          <span class="g-badge">보수</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">간판 전기 배선 · 타이머·LED 컨버터</span>
+          <span class="g-desc">방수 배전함 안에 타이머와 LED 컨버터(SMPS)를 정리해 넣은 간판 전기 배선 보수 현장입니다. 점등 시간을 자동으로 관리할 수 있게 정비했습니다.</span>
+        </span>
+      </button>
+
+      <!-- 전광판 (10) -->
       <button class="g-card wide" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" data-desc="부여농협 로컬푸드직매장 건물 외벽에 대형 LED 전광판을 설치하고 점등을 마친 모습입니다. 전광판 화면에는 &#x27;굿뜨래 표고버섯 / Shiitake mushroom&#x27; 홍보 영상이 송출됩니다." data-img="img/led-buyeo-localfood-complete.jpg">
         <span class="g-thumb">
           <img src="img/led-buyeo-localfood-complete.jpg" alt="부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료</span>
-            <span class="g-sub">외벽 대형 LED 전광판 점등 완료</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">부여농협 로컬푸드직매장 · 외벽 대형 LED 전광판 점등 완료</span>
+          <span class="g-desc">부여농협 로컬푸드직매장 건물 외벽에 대형 LED 전광판을 설치하고 점등을 마친 모습입니다. 전광판 화면에는 &#x27;굿뜨래 표고버섯 / Shiitake mushroom&#x27; 홍보 영상이 송출됩니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" data-desc="건물 상단 외벽에 LED 전광판을 고정할 철골 프레임과 내부 점검 통로를 먼저 설치하는 단계입니다. 스카이차를 올려 자재를 조립했습니다." data-img="img/led-buyeo-localfood-frame.jpg">
         <span class="g-thumb">
           <img src="img/led-buyeo-localfood-frame.jpg" alt="부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치</span>
-            <span class="g-sub">전광판 고정용 철골 프레임과 점검 통로</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">부여농협 로컬푸드직매장 · 외벽 철골 프레임·점검 통로 설치</span>
+          <span class="g-desc">건물 상단 외벽에 LED 전광판을 고정할 철골 프레임과 내부 점검 통로를 먼저 설치하는 단계입니다. 스카이차를 올려 자재를 조립했습니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" data-desc="스카이차를 건물 상단까지 올려 철골 프레임에 대형 LED 모듈을 장착하는 고소 작업 현장입니다." data-img="img/led-buyeo-localfood-skylift.jpg">
         <span class="g-thumb">
           <img src="img/led-buyeo-localfood-skylift.jpg" alt="부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착</span>
-            <span class="g-sub">스카이차로 대형 LED 모듈 고소 장착</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">부여농협 로컬푸드직매장 · 스카이차 고소 LED 모듈 장착</span>
+          <span class="g-desc">스카이차를 건물 상단까지 올려 철골 프레임에 대형 LED 모듈을 장착하는 고소 작업 현장입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" data-desc="LED 전광판 상단 끝단을 따라 프레임 마감재를 정리하는 작업입니다. 스카이차 작업대에 올라 마무리했습니다." data-img="img/led-buyeo-localfood-finish.jpg">
         <span class="g-thumb">
           <img src="img/led-buyeo-localfood-finish.jpg" alt="부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감</span>
-            <span class="g-sub">전광판 상단 프레임 마감</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">부여농협 로컬푸드직매장 · 전광판 상단 프레임 마감</span>
+          <span class="g-desc">LED 전광판 상단 끝단을 따라 프레임 마감재를 정리하는 작업입니다. 스카이차 작업대에 올라 마무리했습니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" data-desc="전광판 뒤쪽 점검 통로에서 LED 모듈 결선과 컨트롤러 랙, SMPS 전원장치 배선을 정리하는 작업입니다." data-img="img/led-buyeo-localfood-wiring.jpg">
         <span class="g-thumb">
           <img src="img/led-buyeo-localfood-wiring.jpg" alt="부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선</span>
-            <span class="g-sub">점검 통로 케이블·컨트롤러·SMPS 배선</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">부여농협 로컬푸드직매장 · 내부 점검 통로·SMPS 배선</span>
+          <span class="g-desc">전광판 뒤쪽 점검 통로에서 LED 모듈 결선과 컨트롤러 랙, SMPS 전원장치 배선을 정리하는 작업입니다.</span>
         </span>
       </button>
 
       <button class="g-card wide" type="button" data-cat="led" data-title="마석 정문약국 · 외벽 LED 시계·날짜 전광판" data-desc="약국 건물 코너 외벽에 P10mm LED 시계·날짜 전광판을 설치했습니다. 날짜와 시간이 한눈에 크게 보입니다." data-img="img/led-pharmacy-clock.jpg">
         <span class="g-thumb">
           <img src="img/led-pharmacy-clock.jpg" alt="마석 정문약국 · 외벽 LED 시계·날짜 전광판" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">마석 정문약국 · 외벽 LED 시계·날짜 전광판</span>
-            <span class="g-sub">P10 LED 시계·날짜 전광판 외벽 시공</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">마석 정문약국 · 외벽 LED 시계·날짜 전광판</span>
+          <span class="g-desc">약국 건물 코너 외벽에 P10mm LED 시계·날짜 전광판을 설치했습니다. 날짜와 시간이 한눈에 크게 보입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="P10mm LED 시계·날짜 전광판 · 7단 12열 (2000×1200)" data-desc="외경 2000×1200mm, 7단 12열 모듈로 만든 LED 시계·날짜 전광판의 점등 테스트 모습입니다." data-img="img/led-clock-p10-2000.jpg">
         <span class="g-thumb">
           <img src="img/led-clock-p10-2000.jpg" alt="P10mm LED 시계·날짜 전광판 · 7단 12열 (2000×1200)" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">P10mm LED 시계·날짜 전광판 · 7단 12열 (2000×1200)</span>
-            <span class="g-sub">2000×1200 LED 시계·날짜 전광판 점등</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">P10mm LED 시계·날짜 전광판 · 7단 12열 (2000×1200)</span>
+          <span class="g-desc">외경 2000×1200mm, 7단 12열 모듈로 만든 LED 시계·날짜 전광판의 점등 테스트 모습입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="P10mm LED 시계 전광판 · 5단 30열 (4880×880)" data-desc="외경 4880×880mm, 5단 30열 장폭 LED 전광판에 날짜와 시계를 띄워 점등 시험 중입니다." data-img="img/led-clock-p10-4880.jpg">
         <span class="g-thumb">
           <img src="img/led-clock-p10-4880.jpg" alt="P10mm LED 시계 전광판 · 5단 30열 (4880×880)" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">P10mm LED 시계 전광판 · 5단 30열 (4880×880)</span>
-            <span class="g-sub">4880×880 장폭 LED 시계 전광판</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">P10mm LED 시계 전광판 · 5단 30열 (4880×880)</span>
+          <span class="g-desc">외경 4880×880mm, 5단 30열 장폭 LED 전광판에 날짜와 시계를 띄워 점등 시험 중입니다.</span>
         </span>
       </button>
 
       <button class="g-card wide" type="button" data-cat="led" data-title="실내 대형 LED 전광판 · 모듈 시공" data-desc="벽면에 대형 LED 전광판 모듈을 배치하고 배선을 정리하는 현장입니다." data-img="img/led-wall.jpg">
         <span class="g-thumb">
           <img src="img/led-wall.jpg" alt="실내 대형 LED 전광판 모듈 시공" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">실내 대형 LED 전광판 · 모듈 시공</span>
-            <span class="g-sub">벽면에 LED 전광판 모듈을 배치하고 배선을 정리</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">실내 대형 LED 전광판 · 모듈 시공</span>
+          <span class="g-desc">벽면에 대형 LED 전광판 모듈을 배치하고 배선을 정리하는 현장입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="led" data-title="LED 전광판 · 모듈 조립" data-desc="LED 모듈을 판넬에 하나씩 조립하고 배선하는 작업입니다." data-img="img/led-module.jpg">
         <span class="g-thumb">
           <img src="img/led-module.jpg" alt="LED 전광판 모듈 조립" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">전광판</span>
-            <span class="g-title">LED 전광판 · 모듈 조립</span>
-            <span class="g-sub">LED 모듈을 판넬에 하나씩 조립·배선</span>
-          </span>
+          <span class="g-badge">전광판</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">LED 전광판 · 모듈 조립</span>
+          <span class="g-desc">LED 모듈을 판넬에 하나씩 조립하고 배선하는 작업입니다.</span>
         </span>
       </button>
 
-      <!-- 스탠드 -->
+      <!-- 스탠드 (7) -->
       <button class="g-card" type="button" data-cat="stand" data-title="AFG · 스텐 LED 강연대 2대 현장 설치" data-desc="AFG 로고를 각인한 304 HL 스텐 LED 강연대 2대를 현장에 설치하고 점등한 모습입니다." data-img="img/lectern-afg-duo.jpg">
         <span class="g-thumb">
           <img src="img/lectern-afg-duo.jpg" alt="AFG · 스텐 LED 강연대 2대 현장 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">AFG · 스텐 LED 강연대 2대 현장 설치</span>
-            <span class="g-sub">AFG 로고 각인 강연대 2대 현장 설치</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">AFG · 스텐 LED 강연대 2대 현장 설치</span>
+          <span class="g-desc">AFG 로고를 각인한 304 HL 스텐 LED 강연대 2대를 현장에 설치하고 점등한 모습입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 공장 직영 제작·점등 테스트" data-desc="공장 작업대 앞에서 조립을 마친 스텐 LED 강연대 2대의 점등을 확인하고 있습니다. 보호 필름을 벗기기 직전 제작 완료 모습입니다." data-img="img/lectern-factory-test.jpg">
         <span class="g-thumb">
           <img src="img/lectern-factory-test.jpg" alt="스텐 LED 강연대 · 공장 직영 제작·점등 테스트" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">스텐 LED 강연대 · 공장 직영 제작·점등 테스트</span>
-            <span class="g-sub">공장 직영 조립 후 점등 테스트</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">스텐 LED 강연대 · 공장 직영 제작·점등 테스트</span>
+          <span class="g-desc">공장 작업대 앞에서 조립을 마친 스텐 LED 강연대 2대의 점등을 확인하고 있습니다. 보호 필름을 벗기기 직전 제작 완료 모습입니다.</span>
         </span>
       </button>
 
       <button class="g-card wide" type="button" data-cat="stand" data-title="AFG · 304 HL 스텐 LED 강연대" data-desc="납품·설치를 마친 스테인리스 LED 강연대입니다. 홈 안쪽에 LED가 점등됩니다." data-img="img/lectern-afg.jpg">
         <span class="g-thumb">
           <img src="img/lectern-afg.jpg" alt="AFG 304 HL 스텐 LED 강연대 납품 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">AFG · 304 HL 스텐 LED 강연대</span>
-            <span class="g-sub">납품·설치를 마친 스테인리스 LED 강연대</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">AFG · 304 HL 스텐 LED 강연대</span>
+          <span class="g-desc">납품·설치를 마친 스테인리스 LED 강연대입니다. 홈 안쪽에 LED가 점등됩니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="stand" data-title="KS GROUP · 스텐 LED 강연대" data-desc="KS GROUP 로고를 넣어 납품·설치한 LED 강연대입니다." data-img="img/lectern-ks.jpg">
         <span class="g-thumb">
           <img src="img/lectern-ks.jpg" alt="KS GROUP 스텐 LED 강연대 납품 설치" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">KS GROUP · 스텐 LED 강연대</span>
-            <span class="g-sub">로고를 넣어 납품·설치한 LED 강연대</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">KS GROUP · 스텐 LED 강연대</span>
+          <span class="g-desc">KS GROUP 로고를 넣어 납품·설치한 LED 강연대입니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="stand" data-title="304 HL 스텐 LED 강연대 · 상판·측면" data-desc="경사진 상판 옆에서 내려다본 제작 중 모습입니다. 스테인리스 판을 직접 가공해 만듭니다." data-img="img/lectern-side.jpg">
         <span class="g-thumb">
           <img src="img/lectern-side.jpg" alt="304 HL 스텐 LED 강연대 상판과 측면" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">304 HL 스텐 LED 강연대 · 상판·측면</span>
-            <span class="g-sub">경사 상판 옆에서 본 제작 중 모습</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">304 HL 스텐 LED 강연대 · 상판·측면</span>
+          <span class="g-desc">경사진 상판 옆에서 내려다본 제작 중 모습입니다. 스테인리스 판을 직접 가공해 만듭니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 후면 HDMI 연결" data-desc="후면에 HDMI 케이블을 연결해 노트북 화면을 띄울 수 있습니다." data-img="img/lectern-rear.jpg">
         <span class="g-thumb">
           <img src="img/lectern-rear.jpg" alt="스텐 LED 강연대 후면 HDMI 케이블 연결" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">스텐 LED 강연대 · 후면 HDMI 연결</span>
-            <span class="g-sub">HDMI 케이블로 노트북 화면 연결을 지원</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">스텐 LED 강연대 · 후면 HDMI 연결</span>
+          <span class="g-desc">후면에 HDMI 케이블을 연결해 노트북 화면을 띄울 수 있습니다.</span>
         </span>
       </button>
 
       <button class="g-card" type="button" data-cat="stand" data-title="스텐 LED 강연대 · 점등 테스트" data-desc="제작 후 작업실에서 LED 점등을 테스트하는 모습입니다." data-img="img/lectern-test.jpg">
         <span class="g-thumb">
           <img src="img/lectern-test.jpg" alt="스텐 LED 강연대 점등 테스트" loading="lazy" decoding="async">
-          <span class="g-caption">
-            <span class="g-cat">스탠드</span>
-            <span class="g-title">스텐 LED 강연대 · 점등 테스트</span>
-            <span class="g-sub">제작 후 작업실에서 LED 점등 테스트</span>
-          </span>
+          <span class="g-badge">스탠드</span>
           <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">스텐 LED 강연대 · 점등 테스트</span>
+          <span class="g-desc">제작 후 작업실에서 LED 점등을 테스트하는 모습입니다.</span>
+        </span>
+      </button>
+
+      <!-- 기타·사인 (13) -->
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판" data-desc="종로구 종로41길 16 루프스테이(LOOP STAY) 건물 전경입니다. 모서리 면을 따라 &#x27;LOOP STAY 2F&#x27; 세로 돌출간판을 시공하고, 자체 2.5톤 스카이차로 고소 작업까지 진행한 현장입니다." data-img="img/sign-loop-stay-building.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-building.jpg" alt="루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 건물 전경과 2F 세로 돌출간판</span>
+          <span class="g-desc">종로구 종로41길 16 루프스테이(LOOP STAY) 건물 전경입니다. 모서리 면을 따라 &#x27;LOOP STAY 2F&#x27; 세로 돌출간판을 시공하고, 자체 2.5톤 스카이차로 고소 작업까지 진행한 현장입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판" data-desc="1층 입구 위에 검정 바탕에 흰색 &#x27;LOOP STAY&#x27; 전면 간판을 시공하고, 벽면에는 주소판(종로41길 16 / 146-1)을 함께 달았습니다." data-img="img/sign-loop-stay-entrance.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-entrance.jpg" alt="루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 1층 입구 LOOP STAY 전면 간판과 주소판</span>
+          <span class="g-desc">1층 입구 위에 검정 바탕에 흰색 &#x27;LOOP STAY&#x27; 전면 간판을 시공하고, 벽면에는 주소판(종로41길 16 / 146-1)을 함께 달았습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 건물 정면·측면 전체 간판" data-desc="루프스테이 종로점 건물의 1층 전면 간판과 2층 세로 돌출간판을 함께 바라본 정면·측면 전경입니다." data-img="img/sign-loop-stay-wide.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-wide.jpg" alt="루프스테이 종로점 · 건물 정면·측면 전체 간판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 건물 정면·측면 전체 간판</span>
+          <span class="g-desc">루프스테이 종로점 건물의 1층 전면 간판과 2층 세로 돌출간판을 함께 바라본 정면·측면 전경입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 1층 전면 간판 사다리 시공" data-desc="1층 입구 &#x27;LOOP STAY&#x27; 전면 간판을 사다리 작업대로 달아내는 현장입니다. 작업자 두 명이 간판 위치를 잡고 고정했습니다." data-img="img/sign-loop-stay-install.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-install.jpg" alt="루프스테이 종로점 · 1층 전면 간판 사다리 시공" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 1층 전면 간판 사다리 시공</span>
+          <span class="g-desc">1층 입구 &#x27;LOOP STAY&#x27; 전면 간판을 사다리 작업대로 달아내는 현장입니다. 작업자 두 명이 간판 위치를 잡고 고정했습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판" data-desc="객실 201호 도어에 루프스테이 로고 시트를 시공하고, 옆 벽면에 201 호실 안내판을 설치했습니다." data-img="img/sign-loop-stay-room-201.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-room-201.jpg" alt="루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 객실 201호 도어 시트와 호실 안내판</span>
+          <span class="g-desc">객실 201호 도어에 루프스테이 로고 시트를 시공하고, 옆 벽면에 201 호실 안내판을 설치했습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · STAFF ONLY 입체 문자" data-desc="계단실 문에 골드 &#x27;STAFF ONLY&#x27; 입체 문자를 시공했습니다. 작은 글자도 또렷하게 읽히도록 한 글자씩 정렬해 붙였습니다." data-img="img/sign-loop-stay-staff-only.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-staff-only.jpg" alt="루프스테이 종로점 · STAFF ONLY 입체 문자" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · STAFF ONLY 입체 문자</span>
+          <span class="g-desc">계단실 문에 골드 &#x27;STAFF ONLY&#x27; 입체 문자를 시공했습니다. 작은 글자도 또렷하게 읽히도록 한 글자씩 정렬해 붙였습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 욕실 미끄럼 주의 표찰" data-desc="욕실 타일 벽면에 &#x27;미끄럼 주의 CAUTION SLIPPERY&#x27; 표찰을 설치했습니다. 아이콘과 영문을 함께 넣어 누구나 한눈에 알아볼 수 있습니다." data-img="img/sign-loop-stay-caution.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-caution.jpg" alt="루프스테이 종로점 · 욕실 미끄럼 주의 표찰" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 욕실 미끄럼 주의 표찰</span>
+          <span class="g-desc">욕실 타일 벽면에 &#x27;미끄럼 주의 CAUTION SLIPPERY&#x27; 표찰을 설치했습니다. 아이콘과 영문을 함께 넣어 누구나 한눈에 알아볼 수 있습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="루프스테이 종로점 · 객실 와이파이 안내 스티커" data-desc="객실에 설치한 와이파이 안내 스티커입니다. &#x27;ID LOOP 201 / PW FREE&#x27; 문구와 함께 금연 아이콘을 넣었습니다." data-img="img/sign-loop-stay-wifi.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-loop-stay-wifi.jpg" alt="루프스테이 종로점 · 객실 와이파이 안내 스티커" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">루프스테이 종로점 · 객실 와이파이 안내 스티커</span>
+          <span class="g-desc">객실에 설치한 와이파이 안내 스티커입니다. &#x27;ID LOOP 201 / PW FREE&#x27; 문구와 함께 금연 아이콘을 넣었습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="Share Pilates · 블랙 스카시·간접조명 사인" data-desc="필라테스 스튜디오 실내 벽면에 &#x27;Share Pilates&#x27; 블랙 스카시 글자를 시공했습니다. 위쪽 라인 조명이 글자를 비춥니다." data-img="img/sign-share-pilates.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-share-pilates.jpg" alt="Share Pilates · 블랙 스카시·간접조명 사인" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">Share Pilates · 블랙 스카시·간접조명 사인</span>
+          <span class="g-desc">필라테스 스튜디오 실내 벽면에 &#x27;Share Pilates&#x27; 블랙 스카시 글자를 시공했습니다. 위쪽 라인 조명이 글자를 비춥니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="짱핏 · LED 네온사인" data-desc="플라워 월 위에 백·옐로우 LED 네온사인으로 &#x27;짱핏 by ZZANG.T&#x27; 로고를 제작·설치했습니다." data-img="img/sign-zzangfit-neon.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-zzangfit-neon.jpg" alt="짱핏 · LED 네온사인" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">짱핏 · LED 네온사인</span>
+          <span class="g-desc">플라워 월 위에 백·옐로우 LED 네온사인으로 &#x27;짱핏 by ZZANG.T&#x27; 로고를 제작·설치했습니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="브라보 청평 · 곡면 스텐 명판" data-desc="곡면 스테인리스 원판에 &#x27;브라보&#x27; 로고를 컬러 에칭하고, 영문 &#x27;BRAVO CHUNG PYEONG CRAFT BEER ACADEMY&#x27;를 새긴 명판입니다." data-img="img/sign-bravo-plaque.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-bravo-plaque.jpg" alt="브라보 청평 · 곡면 스텐 명판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">브라보 청평 · 곡면 스텐 명판</span>
+          <span class="g-desc">곡면 스테인리스 원판에 &#x27;브라보&#x27; 로고를 컬러 에칭하고, 영문 &#x27;BRAVO CHUNG PYEONG CRAFT BEER ACADEMY&#x27;를 새긴 명판입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="당곡중학교 · 황동 현판" data-desc="화강암 바위 위에 세운 남색 바탕에 황동 입체 글자 &#x27;당곡중학교&#x27; 현판입니다." data-img="img/sign-danggok-plaque.jpg">
+        <span class="g-thumb">
+          <img src="img/sign-danggok-plaque.jpg" alt="당곡중학교 · 황동 현판" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">당곡중학교 · 황동 현판</span>
+          <span class="g-desc">화강암 바위 위에 세운 남색 바탕에 황동 입체 글자 &#x27;당곡중학교&#x27; 현판입니다.</span>
+        </span>
+      </button>
+
+      <button class="g-card" type="button" data-cat="etc" data-title="MIHACQ · 입체 판넬 사인" data-desc="타일 외벽에 흰색 판넬을 붙이고 그 위에 로고와 &#x27;MIHACQ&#x27; 입체 글자를 올려 깔끔하게 마감했습니다." data-img="img/mihaq-panel.jpg">
+        <span class="g-thumb">
+          <img src="img/mihaq-panel.jpg" alt="MIHAOQ 입체 판넬 사인" loading="lazy" decoding="async">
+          <span class="g-badge">기타·사인</span>
+          <span class="g-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+        </span>
+        <span class="g-body">
+          <span class="g-title">MIHACQ · 입체 판넬 사인</span>
+          <span class="g-desc">타일 외벽에 흰색 판넬을 붙이고 그 위에 로고와 &#x27;MIHACQ&#x27; 입체 글자를 올려 깔끔하게 마감했습니다.</span>
         </span>
       </button>
 
@@ -2049,7 +2074,20 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
 <script>
 (function(){
   "use strict";
-  var CAT_NAME = { sign:"간판", led:"전광판", stand:"스탠드", sky:"스카이차" };
+  var CAT_NAME = { channel:"채널 간판", flex:"플렉스 간판", pole:"지주 간판", repair:"보수", removal:"철거",
+    led:"전광판", stand:"스탠드", etc:"기타·사인", sky:"스카이차" };
+  var CAT_INFO = {
+    all:{ note:"<b>전체</b>애드웨이가 직접 시공한 현장을 사진과 설명으로 정리했습니다. 카테고리 버튼으로 원하는 시공만 골라 볼 수 있습니다." },
+    channel:{ note:"<b>채널 간판</b>글자를 하나하나 입체(채널)로 만들어 벽면에 다는 간판입니다. 안에 LED를 넣으면 낮에는 또렷한 글자, 밤에는 글자에서 빛이 나옵니다." },
+    flex:{ note:"<b>플렉스 간판</b>프레임에 원단(플렉스)을 씌워 넓은 면적을 합리적인 비용으로 밝게 채우는 간판입니다." },
+    pole:{ note:"<b>지주 간판</b>건물 밖 땅에 기둥(폴)을 세워 높이 다는 간판입니다. 도로변·주차장이 있는 매장에서 멀리서도 잘 보입니다." },
+    repair:{ note:"<b>보수</b>점등 불량·SMPS·타이머·배선 등 간판 전기와 고정 상태를 점검하고 정비한 현장입니다." },
+    removal:{ note:"<b>철거</b>노후 간판 철거와 폐자재 처리, 철거 뒤 벽면 마감까지 진행합니다.",
+      empty:"등록된 철거 시공 사례를 준비 중입니다.<br>철거 문의는 <a href=\"tel:010-9887-0397\">전화 010-9887-0397</a> 또는 <a href=\"#contact\">견적 요청</a>으로 바로 도와드립니다." },
+    led:{ note:"<b>전광판</b>실내·외 LED 전광판 제작·설치와 모듈 조립, 철골·배선, 시계·날짜 전광판 시공입니다." },
+    stand:{ note:"<b>스탠드</b>애드웨이가 직접 제작·납품하는 304 스테인리스 LED 강연대(포디움)입니다." },
+    etc:{ note:"<b>기타·사인</b>평판·돌출 판넬 간판, 실내 안내 사인·표찰, 명판·현판, 네온사인 등입니다." }
+  };
 
   /* ---------- 오버레이 뒤로가기 (모바일 뒤로 가기로 닫기) ----------
      오버레이(메뉴·사진 모달·태그 모달)를 열 때 히스토리에 항목을 하나 쌓고,
@@ -2185,8 +2223,10 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
     if (n && catCount[b.dataset.filter] != null) n.textContent = catCount[b.dataset.filter];
   });
 
+  var gNote = document.getElementById("gNote");
   function applyFilter(f){
     var visible = 0;
+    var info = CAT_INFO[f] || {};
     cards.forEach(function(c){
       var show = (f === "all" || c.dataset.cat === f);
       c.hidden = !show;
@@ -2199,6 +2239,8 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       }
     });
     emptyMsg.hidden = visible !== 0;
+    if (visible === 0) emptyMsg.innerHTML = info.empty || "등록된 시공 사례를 준비 중입니다.";
+    if (gNote) gNote.innerHTML = info.note || "";
     filterBtns.forEach(function(b){
       b.setAttribute("aria-pressed", b.dataset.filter === f ? "true" : "false");
     });
@@ -2206,6 +2248,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   filterBtns.forEach(function(b){
     b.addEventListener("click", function(){ applyFilter(b.dataset.filter); });
   });
+  if (gNote && CAT_INFO.all) gNote.innerHTML = CAT_INFO.all.note;
 
   /* ---------- 사진 확대 모달 ---------- */
   var modal = document.getElementById("modal");
@@ -2317,7 +2360,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
   /* ---------- 서비스 태그 설명 모달 ---------- */
   var TAG_INFO = {
     "led-channel": {
-      title:"LED 채널 간판", badge:"간판", cat:"sign",
+      title:"LED 채널 간판", badge:"간판", cat:"channel",
       desc:"알루미늄이나 아크릴로 글자 모양을 입체로 만들고, 그 안에 LED를 넣은 간판입니다. 낮에는 또렷한 입체 글자로, 밤에는 글자 안에서 빛이 나와 가게 이름이 선명하게 보입니다. 글자뿐 아니라 로고 모양 그대로도 제작할 수 있습니다.",
       rec:["카페·음식점", "학원·병원", "프랜차이즈 매장"],
       photos:[
@@ -2326,7 +2369,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "pylon": {
-      title:"지주 간판", badge:"간판", cat:"sign",
+      title:"지주 간판", badge:"간판", cat:"pole",
       desc:"건물 밖 땅에 기둥(폴)을 세워 높이 다는 간판입니다. 멀리서나 도로변을 지나는 차 안에서도 가게가 한눈에 보여, 주차장이 넓거나 도로에서 안쪽에 있는 매장에 잘 맞습니다. 양면으로 제작하면 어느 방향에서든 보입니다.",
       rec:["도로변 매장", "주차장 있는 매장", "프랜차이즈·주유소"],
       photos:[
@@ -2335,7 +2378,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "rope": {
-      title:"외벽 로프·스카이차 시공", badge:"간판", cat:"sign",
+      title:"외벽 로프·스카이차 시공", badge:"간판", cat:"channel",
       desc:"크고 높은 건물 외벽에 간판을 다는 작업으로, 자체 스카이차와 로프 고소 작업을 함께 활용합니다. 건물 높이에 맞춰 안전하게 양중·고정하기 때문에 고층 상가나 대형 건물 외벽 사인도 직접 시공합니다.",
       rec:["고층 건물", "대형 외벽 사인", "풀빌라·공장·상가"],
       photos:[
@@ -2344,7 +2387,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "franchise": {
-      title:"프랜차이즈·상가·학원·공장", badge:"간판", cat:"sign",
+      title:"프랜차이즈·상가·학원·공장", badge:"간판", cat:"flex",
       desc:"본사 브랜드 가이드에 맞춘 프랜차이즈 매장 간판부터 일반 상가, 학원, 공장 외벽 사인까지 현장에 맞게 제작·시공합니다. 여러 지점이나 건물 전체 간판도 한 팀이 순서대로 맡아 마감할 수 있습니다.",
       rec:["프랜차이즈 가맹점", "학원·병원", "공장·물류센터"],
       photos:[
@@ -2353,7 +2396,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "removal": {
-      title:"노후 간판 철거", badge:"간판", cat:"sign",
+      title:"노후 간판 철거", badge:"간판", cat:"removal",
       desc:"오래돼 낡았거나 새 간판으로 바꾸면서 떼어내야 하는 간판을 스카이차로 안전하게 철거합니다. 철거 뒤 벽면 마감과 새 간판 설치까지 이어서 진행할 수 있어, 폐자재 처리와 재시공을 한 번에 맡길 수 있습니다.",
       rec:["간판 교체 예정", "폐업·리모델링", "노후 상가"],
       photos:[
@@ -2362,7 +2405,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "smps": {
-      title:"SMPS·타이머 교체", badge:"간판", cat:"sign",
+      title:"SMPS·타이머 교체", badge:"간판", cat:"repair",
       desc:"SMPS는 220V 전기를 LED용 12V로 바꿔 주는 전원장치(안정기)입니다. 이 장치가 고장 나면 간판 일부가 안 켜지거나 깜빡이므로, 같은 규격으로 교체하고 타이머를 함께 정리해 켜짐·꺼짐 시간을 자동으로 맞춥니다.",
       rec:["간판 일부가 안 켜질 때", "밤낮 점등 시간 설정", "오래된 간판"],
       photos:[
@@ -2371,7 +2414,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "flicker": {
-      title:"누전·점등 불량", badge:"간판", cat:"sign",
+      title:"누전·점등 불량", badge:"간판", cat:"repair",
       desc:"간판이 깜빡이거나 일부만 켜지고, 전기 누전이 의심될 때 원인을 현장에서 점검합니다. 배선·컨버터·모듈 불량을 찾아 필요한 부분만 교체하고 누전 부위를 정리해 안전하게 다시 켜집니다.",
       rec:["간판 깜빡임", "일부 글자만 꺼짐", "누전·차단기 내려감"],
       photos:[
@@ -2380,7 +2423,7 @@ footer.site{position:relative;border-top:1px solid var(--hair);background:#0B0D1
       ]
     },
     "emergency": {
-      title:"긴급 보수", badge:"간판", cat:"sign",
+      title:"긴급 보수", badge:"간판", cat:"repair",
       desc:"영업 중 갑자기 간판이 꺼지거나 떨어질 것 같을 때, 점등 불량·전원 문제·고정 상태를 빠르게 확인해 응급 조치와 보수를 진행합니다. 현장 상황을 사진으로 보내 주시면 필요한 자재를 챙겨 바로 출동합니다.",
       rec:["갑자기 간판이 꺼졌을 때", "비바람 뒤 간판 손상", "영업 중 긴급 상황"],
       photos:[
